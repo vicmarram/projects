@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Sibling projects that live in this folder.
+    "about-me/**",
+    "setup-check/**",
+    "vicky-says-hi/**",
   ]),
 ]);
 

@@ -1,26 +1,427 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   Design tokens — the only place colours and fonts are written down.
+   Components refer to them with var(--token) (in CSS, in SVG attributes and
+   through the Tailwind theme below).
+   ========================================================================== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* theme colours (change in night mode) */
+  --cream: #FFF1D9;
+  --sky-top: #B7DCE2;
+  --butter: #EBCB70;
+  --sun: #F3D47D;
+  --peach: #E7B18E;
+  --apricot: #D78062;
+  --coral: #C9654E;
+  --terracotta: #A64B3D;
+  --toile: #1D5A77;
+  --heading: #1D5A77;
+  --sage: #93A982;
+  --sage-deep: #627D66;
+  --ink: #23465C;
+  --ink-soft: #4B6D79;
+  --footer: #EFC6A8;     /* topsoil */
+  --topsoil: #EFC6A8;    /* the underground illustration, day and night (night is a tint on top) */
+
+  /* engraving palette (same in day and night) */
+  --line: #B9644E;           /* the ink of the Toile de Jouy engraving */
+  --paper: #FFF6EA;
+  --wall: #FFFBF4;
+  --roof: #F4BFA2;
+  --leaf: #CFE0C0;
+  --cypress: #B7D2A8;
+  --gold: #FFD98A;
+  --gold-soft: #FFE7A6;
+  --straw: #FBE3A6;
+  --straw-light: #FFF0C4;
+  --tractor: #F2A48C;
+  --seed-head: #D79A6A;
+  --cloud: #FFF8EE;
+  --hill: #FBE7D3;
+  --ridge: #A6CBD0;
+  --field: #E6C56B;
+  --track: #D99C79;
+  --star: #FFF4D8;
+  --sun-disc: #FFE2A0;
+  --moon-disc: #FBF1DC;
+  --poppy: #F4A28C;
+  --lavender: #D9C6EA;
+  --wet-soil: #B9825F;
+  --worm: #F6B3A8;
+
+  /* sky */
+  --sky-day-top: #9DD1DE;
+  --sky-day-mid: #D6D5BA;
+  --sky-day-bottom: #FFF1D9;
+  --sky-glow: rgba(255, 232, 159, .65);
+  --night-1: #07142D;
+  --night-2: #102D52;
+  --night-3: #2E6380;
+  --night-4: #A47669;
+  --night-glow: rgba(118, 157, 189, .22);
+  --moonlight: #55538E;
+  --soil-night: #4E4C86;
+
+  /* subsoil */
+  --soil-band-1: #F2D0B5;
+  --soil-band-2: #F5DCC4;
+  --soil-band-3: #F8E6D3;
+  --pebble-light: #FBEBDC;
+  --pebble-dark: #E8D3C0;
+
+  /* UX cases section */
+  --case-paper: #FFF6EA;
+  --case-band: #1D5A77;
+  --case-band-ink: #FFF1D9;
+  --case-band-title: #FFF1D9;
+  --case-rule: #B9644E;
+  --case-tldr: color-mix(in srgb, var(--sun) 28%, transparent);
+  --case-note: color-mix(in srgb, var(--sage) 14%, transparent);
+  --case-note-line: var(--sage-deep);
+
+  /* fonts (the --font-* families are set by next/font in layout.tsx) */
+  --font-body: var(--font-dm-sans), system-ui, sans-serif;
+  --font-display: var(--font-cinzel-decorative), "Cinzel", Georgia, serif;
 }
 
+/* night theme */
+html.dark {
+  --cream: #101D36;
+  --ink: #F5E6D1;
+  --ink-soft: #C9D7D1;
+  --heading: #F0BF83;
+  --terracotta: #E7A879;
+  --toile: #EFC889;
+  --coral: #DF8D6B;
+  --footer: #2E2840;
+
+  --case-paper: #16284A;
+  --case-band: #1E3A5C;
+  --case-band-ink: #F5E6D1;
+  --case-band-title: #F0BF83;
+  --case-rule: rgba(231, 168, 121, .5);
+  --case-tldr: #223F63;
+  --case-note: color-mix(in srgb, var(--sage) 16%, transparent);
+  --case-note-line: var(--sage);
+}
+
+/* The same tokens as Tailwind utilities (bg-cream, text-ink, font-display…).
+   `inline` keeps them pointing at the variables above, so night mode follows. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-heading: var(--heading);
+  --color-terracotta: var(--terracotta);
+  --color-coral: var(--coral);
+  --color-sage: var(--sage);
+  --color-footer: var(--footer);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* ==========================================================================
+   Base
+   ========================================================================== */
+html.no-anim *, html.no-anim *::before { transition: none !important; animation: none !important; }
+html { scroll-behavior: smooth; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  line-height: normal;
+  color: var(--ink);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 1.2s ease, color 1.2s ease;
+}
+
+/* ---------- HERO ---------- */
+.hero { position: relative; height: 230vh; }           /* scroll runway for the tractor */
+.hero-stage {
+  position: sticky; top: 0; height: 100vh; overflow: hidden;
+  background: radial-gradient(circle at 76% 18%, var(--sky-glow), transparent 18%), linear-gradient(var(--sky-day-top) 0%, var(--sky-day-mid) 60%, var(--sky-day-bottom) 100%);
+}
+.landscape, .foreground, .night-sky, .night-tint, .lights, .celestial { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.dark .landscape { filter: saturate(.68) hue-rotate(8deg) brightness(.82); }
+.dark .foreground { filter: saturate(.62) hue-rotate(8deg) brightness(.78); }
+.foreground, .night-tint, .lights, .celestial { z-index: 3; }
+
+/* ---- night falls ---- */
+.night-sky {
+  background: radial-gradient(ellipse at 75% 18%, var(--night-glow), transparent 20%), linear-gradient(var(--night-1) 0%, var(--night-2) 44%, var(--night-3) 75%, var(--night-4) 100%);
+  opacity: 0; transition: opacity 1.8s ease;
+}
+.night-tint {
+  /* multiplies everything below the horizon (village, field, tractor) into moonlight */
+  background: linear-gradient(transparent calc(var(--horizon, 40%) - 60px), var(--moonlight) var(--horizon, 40%));
+  mix-blend-mode: multiply; opacity: 0; transition: opacity 1.8s ease;
+}
+.dark .night-sky { opacity: 1; }
+.dark .night-tint { opacity: .92; }
+#clouds, #birds { transition: opacity 1.4s ease; }
+.dark #clouds { opacity: .22; }
+.dark #birds { opacity: 0; }
+
+/* lit windows switch on one by one */
+.lit { opacity: 0; transition: opacity .4s ease; }
+.dark .lit { opacity: 1; transition: opacity .9s ease var(--d); }
+
+/* stars */
+.star { opacity: 0; transition: opacity .4s ease; }
+.dark .star { opacity: 1; transition: opacity 1.2s ease var(--d); }
+.star .tw { transform-box: fill-box; transform-origin: center; animation: twinkle var(--t) ease-in-out 2 alternate;   /* finite: stops within 5s */ }
+@keyframes twinkle { to { transform: scale(.45); opacity: .55; } }
+.shoot { opacity: 0; }
+.dark .shoot { animation: shoot 7s ease-in 3s 1; }   /* one shooting star, not a loop */
+@keyframes shoot { 0% { opacity: 0; transform: translate(0,0); } 2% { opacity: 1; } 9% { opacity: 0; transform: translate(260px, 90px); } 100% { opacity: 0; transform: translate(260px, 90px); } }
+
+/* sun → moon */
+.orb-motion { transform-box: fill-box; transform-origin: center; }
+.switched.dark .orb-motion { animation: dusk 1.8s ease-in-out; }       /* only after a click, not on load */
+.switched:not(.dark) .orb-motion { animation: dawn 1.8s ease-in-out; }
+@keyframes dusk { 45% { transform: translateY(70px) scale(.8); } }
+@keyframes dawn { 45% { transform: translateY(70px) scale(.8); } }
+.rays { transform-box: fill-box; transform-origin: center; transition: transform 1.4s cubic-bezier(.6,0,.3,1), opacity 1s ease; }
+.dark .rays { transform: scale(.3) rotate(-140deg); opacity: 0; }
+.disc { transition: fill 1.6s ease; }
+.dark .disc { fill: var(--moon-disc); }
+.shade { transform: translate(170px, -120px); transition: transform 1.6s cubic-bezier(.5,0,.2,1) .25s; }
+.dark .shade { transform: translate(24px, -16px); }
+.craters, .halo { opacity: 0; transition: opacity 1.4s ease .5s; }
+.dark .craters { opacity: .7; }
+.dark .halo { opacity: .14; }
+.dark .halo.h2 { opacity: .1; }
+
+/* tractor headlight at night */
+.beam {
+  position: absolute; z-index: 3; left: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(255,230,160,.85), rgba(255,230,160,0));
+  clip-path: polygon(0 42%, 100% 0, 100% 100%, 0 58%);
+  mix-blend-mode: screen; opacity: 0; transition: opacity 1s ease;
+  transform: translateX(var(--bx, -999px));
+}
+.dark .beam { opacity: .75; transition-delay: 1s; }
+.layer { will-change: transform; transform: translateY(calc(var(--p, 0) * var(--depth) * 1px)); }
+
+.hero-copy {
+  position: absolute; z-index: 4;
+  top: clamp(4.5rem, 12vh, 8rem); left: clamp(1.5rem, 7vw, 7rem); right: 1.5rem;
+  max-width: 52rem;
+  opacity: calc(1 - var(--p, 0) * 1.6);
+  transform: translateY(calc(var(--p, 0) * -60px)) scale(var(--fit, 1));
+  transform-origin: top left;
+  text-shadow: 0 0 2px var(--cream), 0 0 14px var(--cream), 0 0 24px var(--cream);
+}
+.eyebrow {
+  display: inline-block; font-weight: 500; font-size: .85rem; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--terracotta);
+  background: rgba(255,246,234,.85); border: 1px solid rgba(185,100,78,.35);
+  padding: .35rem .8rem; border-radius: 99px; margin-bottom: 1.1rem; text-shadow: none;
+}
+/* the eyebrow is the day / night switch */
+.mode-toggle {
+  font-family: inherit; cursor: pointer; display: inline-grid; place-items: center start;
+  transition: transform .2s ease, box-shadow .2s ease, background-color 1.2s ease, color 1.2s ease, border-color 1.2s ease;
+}
+.mode-toggle:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(74,53,48,.15); }
+.mode-toggle:focus-visible { outline: 3px solid var(--heading); outline-offset: 3px; }
+.mode-toggle > span { grid-area: 1 / 1; transition: opacity .6s ease, transform .6s ease; }
+.mode-toggle .night-label { opacity: 0; transform: translateY(6px); }
+.dark .mode-toggle .day-label { opacity: 0; transform: translateY(-6px); }
+.dark .mode-toggle .night-label { opacity: 1; transform: none; }
+.dark .eyebrow, .dark .scroll-hint { background: rgba(30,28,51,.72); border-color: rgba(242,180,154,.4); }
+h1 {
+  font-size: clamp(2.3rem, 7.2vw, 6.2rem); line-height: .98; letter-spacing: -.01em;
+}
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; color: var(--heading); }
+h1 em, h2 em { font-style: normal; font-weight: inherit; color: inherit; }
+.hero-copy h1 { margin-top: 1.5rem; }
+.hero-copy p { margin-top: 1.1rem; font-size: clamp(1rem, 1.4vw, 1.2rem); line-height: 1.55; color: var(--ink); max-width: 34rem; }
+
+.scroll-hint {
+  position: absolute; z-index: 4; left: 50%; bottom: 1.2rem; transform: translateX(-50%);
+  font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--toile);
+  background: rgba(255,246,234,.9); border: 1px solid rgba(185,100,78,.35);
+  padding: .4rem .9rem; border-radius: 99px;
+  opacity: calc(1 - var(--p, 0) * 4);
+  transition: background-color 1.2s ease, color 1.2s ease;
+}
+
+/* The tractor: a real div that drives across with scroll */
+.tractor {
+  position: absolute; z-index: 2; left: 0; bottom: 6vh;
+  width: 300px;
+  transform: translateX(var(--tx, -120%));
+  will-change: transform;
+}
+.tractor svg { display: block; width: 100%; height: auto; overflow: visible; }
+.tractor .bob { animation: bob .45s ease-in-out infinite alternate; animation-play-state: var(--moving, paused); }
+@keyframes bob { to { transform: translateY(-1.5px); } }
+.tractor .wheel { transform-box: fill-box; transform-origin: center; }
+.puff { animation: puff 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; opacity: 0; }
+.puff:nth-of-type(2) { animation-delay: .6s; }
+.puff:nth-of-type(3) { animation-delay: 1.2s; }
+@keyframes puff { 0%{opacity:.9; transform: translate(0,0) scale(.5)} 100%{opacity:0; transform: translate(-26px,-30px) scale(1.6)} }
+
+/* ---------- ABOUT ---------- */
+.about { position: relative; padding: clamp(4rem, 10vw, 8rem) clamp(1.5rem, 7vw, 7rem); background: var(--cream); transition: background-color 1.2s ease; }
+.about h2 {
+  font-size: clamp(2.1rem, 4.3vw, 3.2rem); line-height: 1.05; margin-bottom: 3rem;
+}
+.about-text {
+  max-width: 46rem;
+  opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease;
+}
+.about-text.in { opacity: 1; transform: none; }
+.about-text p { font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.8; }
+.about-text p + p { margin-top: 1.5rem; }
+
+/* ---------- UX CASES (accordion) ---------- */
+.ux-cases {
+  --side: clamp(1.5rem, 7vw, 7rem);
+  background: var(--cream); padding-bottom: clamp(4rem, 7vw, 6.25rem);
+  transition: background-color 1.2s ease;
+}
+.cases-intro {
+  background: var(--case-band); color: var(--case-band-ink);
+  padding: clamp(3.5rem, 6.25vw, 5.6rem) var(--side) clamp(3rem, 4.9vw, 4.4rem);
+  transition: background-color 1.2s ease, color 1.2s ease;
+}
+.cases-kicker { font-weight: 500; font-size: .875rem; line-height: 1.3; letter-spacing: .15em; text-transform: uppercase; }
+.cases-intro h2 {
+  margin-top: 1.25rem; color: var(--case-band-title);
+  font-size: clamp(2.4rem, 5.15vw, 4.625rem); line-height: 1.2; transition: color 1.2s ease;
+}
+.cases-lede { margin-top: 1.25rem; font-size: clamp(1.1rem, 1.4vw, 1.25rem); line-height: 1.25; }
+
+.case { background: var(--cream); border-bottom: 1px solid var(--case-rule); transition: background-color 1.2s ease; }
+.case:nth-child(odd) { background: var(--case-paper); }
+.case-head { position: relative; display: grid; gap: 1rem; padding: 2rem var(--side); }
+.case-head { max-width: calc(76rem + 2 * var(--side)); }   /* keep the toggle close to the title on very wide screens */
+.case.open .case-head { padding-bottom: 0; }
+.case-meta {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem 1.5rem;
+  padding-right: 3.25rem;
+  font-weight: 500; font-size: .8125rem; line-height: 1.25; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--terracotta);
+}
+.case h3 { font-size: clamp(1.45rem, 2.3vw, 2.0625rem); line-height: 1.25; }
+.case-toggle {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 1.25rem;
+  width: 100%; padding: 0; border: 0; background: none; cursor: pointer; text-align: left;
+  font: inherit; line-height: inherit; letter-spacing: inherit; color: inherit;
+}
+.case-toggle::after { content: ""; position: absolute; inset: 0; }   /* the whole row opens the case */
+.case-toggle:focus-visible { outline: none; }
+.case-toggle:focus-visible .case-title { outline: 3px solid var(--heading); outline-offset: 4px; border-radius: 2px; }
+.case-icon {
+  position: relative; flex: 0 0 2rem; width: 2rem; height: 2rem;
+  margin-top: calc((1.25em - 2rem) / 2);
+  border: 1px solid var(--heading); border-radius: 50%;
+  transition: background-color .25s ease, border-color 1.2s ease;
+}
+.case-icon::before, .case-icon::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: .75rem; height: 1.5px;
+  background: var(--heading); transform: translate(-50%, -50%); transition: transform .3s ease, background-color .25s ease;
+}
+.case-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+.case-toggle[aria-expanded="true"] .case-icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+.case-toggle:hover .case-icon, .case-toggle:focus-visible .case-icon { background: var(--heading); }
+.case-toggle:hover .case-icon::before, .case-toggle:hover .case-icon::after,
+.case-toggle:focus-visible .case-icon::before, .case-toggle:focus-visible .case-icon::after { background: var(--cream); }
+.case-summary { padding-right: 3.25rem; font-size: clamp(1rem, 1.2vw, 1.0625rem); line-height: 1.35; }
+
+.case-panel { display: grid; gap: 1rem; padding: 1rem var(--side) 2rem; }
+.case-panel[hidden] { display: none; }
+.case-panel > * { max-width: 46rem; }
+.case-panel.opening { animation: case-open .45s ease both; }
+@keyframes case-open { from { opacity: 0; transform: translateY(-6px); } }
+.case-panel h4 { font-size: .875rem; line-height: 1.3; font-weight: 700; }
+.case-tldr { background: var(--case-tldr); border-radius: 4px; padding: 1rem 1.125rem; }
+.case-tldr h4 { letter-spacing: .02em; margin-bottom: .375rem; }
+.case-panel p, .case-panel li { font-size: 1rem; line-height: 1.5625; }
+.case-intro { display: grid; gap: .75rem; }
+.case-intro .lead { font-size: 1.125rem; line-height: 1.5; }
+.case-outcomes { display: grid; gap: .75rem; padding-top: .25rem; }
+.case-outcomes h4 { color: var(--terracotta); letter-spacing: .14em; text-transform: uppercase; }
+.case-outcomes ol { list-style: none; display: grid; gap: .75rem; counter-reset: outcome; }
+.case-outcomes li { counter-increment: outcome; position: relative; padding-left: 2.625rem; min-height: 1.75rem; }
+.case-outcomes li::before {
+  content: counter(outcome); position: absolute; left: 0; top: 0;
+  display: grid; place-items: center; width: 1.75rem; height: 1.75rem;
+  border: 1px solid var(--terracotta); border-radius: 50%;
+  font-size: .8125rem; font-weight: 700; line-height: 1; color: var(--terracotta);
+}
+.case-note { background: var(--case-note); border-left: 2px solid var(--case-note-line); padding: .875rem 1rem; }
+.case-note p { font-size: .9375rem; line-height: 1.53; }
+
+.cases-intro, .cases-list { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease, background-color 1.2s ease, color 1.2s ease; }
+.cases-intro.in, .cases-list.in { opacity: 1; transform: none; }
+@media (max-width: 640px) {
+  .case-meta, .case-summary { padding-right: 0; }
+  .case-nda { flex-basis: 100%; }
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+  position: relative; overflow: hidden;
+  background: var(--footer); color: var(--ink); transition: background-color 1.2s ease, color 1.2s ease;
+  padding: 0 clamp(1.5rem, 7vw, 7rem) 2.5rem;
+}
+/* underground illustration + the soil surface wave */
+.subsoil, .soil-night { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.soil-night { background: var(--soil-night); mix-blend-mode: multiply; opacity: 0; transition: opacity 1.8s ease; }
+.dark .soil-night { opacity: .9; }
+.soil-top { position: absolute; top: -1px; left: 0; width: 100%; height: 211px; z-index: 1; pointer-events: none; }
+
+/* the garden: seeds that get watered and grow while scrolling */
+.garden {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+}
+.seed { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.plant { display: block; width: 160px; height: 320px; overflow: visible; }
+.seed h3 {
+  font-family: var(--font-display); font-weight: 400; color: var(--heading);
+  font-size: 1.35rem; margin-top: 1rem;
+}
+.seed p { margin-top: .5rem; font-size: .95rem; line-height: 1.6; max-width: 16rem; }
+
+.contact-body { position: relative; z-index: 2; margin-top: 3.5rem; }
+
+@media (max-width: 700px) {
+  /* phones: swipe through the seeds */
+  .garden {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 64vw;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin: 0 calc(-1 * clamp(1.5rem, 7vw, 7rem)); padding: 0 1.5rem;
+  }
+  .garden::-webkit-scrollbar { display: none; }
+  .seed { scroll-snap-align: center; }
+}
+footer h2 { font-size: clamp(2.4rem, 6vw, 4.6rem); line-height: 1; }
+footer p.lead { margin-top: 1rem; font-size: 1.15rem; max-width: 30rem; opacity: .92; }
+.links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .6rem 1.1rem; border-radius: 99px; text-decoration: none; font-weight: 700; font-size: .9rem;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn svg { width: 16px; height: 16px; }
+.btn.solid { background: var(--heading); color: var(--cream); }
+.btn.ghost { border: 2px solid var(--heading); color: var(--heading); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(74,53,48,.18); }
+.btn.ghost:hover { background: rgba(169,82,61,.08); }
+.btn:focus-visible, .garden:focus-visible { outline: 3px solid var(--heading); outline-offset: 3px; }
+.fine { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid rgba(169,82,61,.3); font-size: .85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+
+@media (max-width: 1000px) { #clouds { display: none; } }   /* keep the sky clear behind the big title */
+@media (max-width: 640px) { .hero { height: 200vh; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tractor .bob, .puff, .star .tw, .dark .shoot, .orb-motion { animation: none !important; }
+  .about-text { opacity: 1; transform: none; transition: none; }
+  .cases-intro, .cases-list { opacity: 1; transform: none; transition: none; }
+  .case-panel.opening { animation: none; }
+  .case-icon, .case-icon::before, .case-icon::after { transition: none; }
 }

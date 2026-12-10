@@ -1,7 +1,19 @@
+import { About } from "@/components/About";
+import { Footer } from "@/components/Footer";
+import { Hero } from "@/components/Hero";
+import { Patterns } from "@/components/Patterns";
+import { UxCases } from "@/components/UxCases";
+
 export default function Home() {
   return (
-    <main className="flex flex-1 items-center justify-center">
-      <p>This is my first app</p>
-    </main>
+    <>
+      <Patterns />
+      <main>
+        <Hero />
+        <About />
+        <UxCases />
+      </main>
+      <Footer />
+    </>
   );
 }
