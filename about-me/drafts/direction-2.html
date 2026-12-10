@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vicky Martínez — Product designer · Seis azulejos</title>
+<style>
+  :root{
+    --cobalt:#1b4a9a;
+    --deep:#12306a;
+    --white:#f8f3e6;
+    --ochre:#dba22c;
+    --green:#2c7a5a;
+    --clay:#b4532f;
+    --ink:#14213d;
+    --serif:Georgia,"Iowan Old Style","Palatino Linotype",serif;
+    --sans:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--white);color:var(--ink);font-family:var(--sans);line-height:1.55;
+    background-image:radial-gradient(circle at 1px 1px,rgba(27,74,154,.12) 1px,transparent 0);background-size:22px 22px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+  /* zócalo: a band of tiles top and bottom */
+  .band{height:44px;background-color:var(--cobalt);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' fill='%231b4a9a'/%3E%3Cpath d='M22 4 28 16 40 22 28 28 22 40 16 28 4 22 16 16Z' fill='%23f8f3e6'/%3E%3Ccircle cx='22' cy='22' r='4' fill='%23dba22c'/%3E%3C/svg%3E");border-block:4px solid var(--deep)}
+
+  header{max-width:860px;margin:0 auto;padding:3.5rem 1.5rem 2rem;text-align:center}
+  .kicker{font-size:.8rem;letter-spacing:.28em;text-transform:uppercase;color:var(--clay);font-weight:700}
+  h1{font-family:var(--serif);font-weight:400;color:var(--cobalt);font-size:clamp(2.3rem,6.5vw,4.4rem);line-height:1.05;margin:.6rem 0 1rem}
+  h1 b{font-weight:700;font-style:italic}
+  .lead{max-width:36em;margin:0 auto;font-size:1.1rem}
+  .legend{margin-top:1.4rem;font-size:.9rem;color:var(--deep);display:inline-flex;gap:.6rem;align-items:center;border:2px solid var(--cobalt);padding:.4rem .9rem;border-radius:99px;background:#fff}
+
+  .wall{max-width:1040px;margin:1.5rem auto 4rem;padding:0 1.25rem;display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:t}
+  /* joint lines between tiles, like grout */
+  .tile{aspect-ratio:1;perspective:1000px;padding:6px;position:relative;border:0;background:none;font:inherit;color:inherit;cursor:pointer;text-align:left}
+  .inner{position:absolute;inset:6px;transition:transform .7s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d;border-radius:4px}
+  .tile[aria-pressed="true"] .inner{transform:rotateY(180deg)}
+  .tile:hover .inner{box-shadow:0 10px 24px rgba(18,48,106,.25)}
+  .tile:focus-visible{outline:4px solid var(--ochre);outline-offset:-2px}
+  .face,.back{position:absolute;inset:0;border-radius:4px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+  .face svg{position:absolute;inset:0;width:100%;height:100%}
+  .num{position:absolute;top:10px;left:10px;width:34px;height:34px;border-radius:50%;background:var(--white);color:var(--deep);font-family:var(--serif);font-weight:700;display:grid;place-items:center;border:2px solid var(--deep);z-index:2}
+  .label{position:absolute;left:0;right:0;bottom:0;background:var(--white);border-top:4px solid var(--deep);padding:.65rem .9rem .7rem;z-index:2}
+  .label small{display:block;letter-spacing:.2em;text-transform:uppercase;font-size:.62rem;color:var(--clay);font-weight:700}
+  .label strong{font-family:var(--serif);font-size:clamp(.95rem,1.9vw,1.2rem);line-height:1.15;color:var(--cobalt);display:block}
+  .flip{position:absolute;right:10px;top:10px;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;background:var(--ochre);color:var(--ink);font-weight:700;padding:.15rem .5rem;border-radius:99px;z-index:2}
+  .back{transform:rotateY(180deg);background:var(--white);border:5px solid var(--cobalt);padding:1.1rem 1.1rem;display:flex;flex-direction:column;justify-content:center;
+    box-shadow:inset 0 0 0 4px var(--white),inset 0 0 0 6px var(--ochre)}
+  .back h2{font-family:var(--serif);font-size:1.15rem;margin:0 0 .4rem;color:var(--cobalt);line-height:1.15}
+  .back p{margin:0;font-size:clamp(.78rem,1.35vw,.92rem);line-height:1.5}
+
+  .after{text-align:center;max-width:680px;margin:0 auto;padding:0 1.5rem 3.5rem}
+  .after h2{font-family:var(--serif);font-weight:400;font-size:2rem;color:var(--cobalt);margin:.2rem 0}
+  .after .rule{width:120px;height:14px;margin:1rem auto;background:repeating-linear-gradient(90deg,var(--ochre) 0 14px,transparent 14px 22px)}
+  footer{background:var(--deep);color:var(--white);text-align:center;padding:1.2rem;font-size:.9rem}
+
+  @media (max-width:760px){
+    .wall{grid-template-columns:repeat(2,1fr)}
+    .back{padding:.7rem}
+    .back p{font-size:.72rem;line-height:1.4}
+    .back h2{font-size:.95rem}
+  }
+  @media (max-width:470px){
+    .wall{grid-template-columns:1fr}
+    .back p{font-size:.9rem}
+  }
+</style>
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+<header>
+  <div class="kicker">Vicky Martínez · Product designer</div>
+  <h1>Seis giros de mi vida, <b>en seis azulejos</b></h1>
+  <p class="lead">Cada azulejo es un punto de inflexión. Empiezan en gris-azulado y, a medida que avanzas, cogen color. Dale la vuelta a cada uno para leer qué pasó.</p>
+  <div class="legend"><span>◆</span> Toca un azulejo para girarlo</div>
+</header>
+
+<main class="wall" id="wall"></main>
+
+<section class="after">
+  <div class="rule" aria-hidden="true"></div>
+  <h2>Y ahora, a diseñar con calma</h2>
+  <p>Productos complejos, trabajo en equipo junto a dev y desde casa, con tiempo propio para concentrarme. Fuera de la pantalla: crossfit, crochet y relatos.</p>
+</section>
+<div class="band" aria-hidden="true"></div>
+<footer>Hecho a mano, como los buenos azulejos.</footer>
+
+<script>
+  const C={cobalt:'#1b4a9a',deep:'#12306a',white:'#f8f3e6',ochre:'#dba22c',green:'#2c7a5a',clay:'#b4532f',
+           g1:'#7d8798',g2:'#aab1bd',g3:'#d8dbe0'};
+  // each pattern: [background, a, b, c] -> returns svg inner markup on a 100x100 viewBox
+  const patterns={
+    star:(bg,a,b,c)=>`<rect width="100" height="100" fill="${bg}"/>
+      <g transform="translate(50 50)"><rect x="-30" y="-30" width="60" height="60" fill="${a}"/><rect x="-30" y="-30" width="60" height="60" fill="${b}" transform="rotate(45)"/>
+      <circle r="13" fill="${bg}"/><circle r="7" fill="${c}"/></g>
+      ${[[0,0],[100,0],[0,100],[100,100]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="22" fill="${a}"/><circle cx="${x}" cy="${y}" r="12" fill="${c}"/>`).join('')}`,
+    quatrefoil:(bg,a,b,c)=>`<rect width="100" height="100" fill="${bg}"/>
+      <g transform="translate(50 50)">${[0,90,180,270].map(r=>`<circle cx="0" cy="-20" r="17" fill="${a}" transform="rotate(${r})"/>`).join('')}
+      <rect x="-14" y="-14" width="28" height="28" fill="${b}" transform="rotate(45)"/><circle r="6" fill="${c}"/></g>
+      ${[[0,0],[100,0],[0,100],[100,100]].map(([x,y])=>`<rect x="${x-14}" y="${y-14}" width="28" height="28" fill="${c}" transform="rotate(45 ${x} ${y})"/>`).join('')}`,
+    diamonds:(bg,a,b,c)=>`<rect width="100" height="100" fill="${bg}"/>
+      <g transform="translate(50 50) rotate(45)">${[[70,a],[52,bg],[36,b],[20,bg],[9,c]].map(([s,f])=>`<rect x="${-s/2}" y="${-s/2}" width="${s}" height="${s}" fill="${f}"/>`).join('')}</g>
+      ${[[0,50],[100,50],[50,0],[50,100]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="12" fill="${c}"/>`).join('')}`,
+    daisy:(bg,a,b,c)=>`<rect width="100" height="100" fill="${bg}"/>
+      <g transform="translate(50 50)">${Array.from({length:12},(_,i)=>`<ellipse cx="0" cy="-27" rx="7.5" ry="17" fill="${i%2?b:a}" transform="rotate(${i*30})"/>`).join('')}
+      <circle r="13" fill="${c}"/><circle r="6" fill="${bg}"/></g>
+      ${[[0,0],[100,0],[0,100],[100,100]].map(([x,y])=>`<path d="M${x} ${y-17}L${x+5} ${y}L${x} ${y+17}L${x-5} ${y}Z" fill="${a}"/><path d="M${x-17} ${y}L${x} ${y-5}L${x+17} ${y}L${x} ${y+5}Z" fill="${a}"/>`).join('')}`,
+    weave:(bg,a,b,c)=>`<rect width="100" height="100" fill="${bg}"/>
+      ${Array.from({length:5},(_,i)=>`<rect x="${i*20+3}" y="0" width="14" height="100" fill="${i%2?a:b}" opacity=".95"/>`).join('')}
+      ${Array.from({length:5},(_,i)=>`<rect x="0" y="${i*20+3}" width="100" height="14" fill="${i%2?b:a}" opacity=".55"/>`).join('')}
+      <g transform="translate(50 50) rotate(45)"><rect x="-17" y="-17" width="34" height="34" fill="${bg}" stroke="${c}" stroke-width="4"/><rect x="-7" y="-7" width="14" height="14" fill="${c}"/></g>`,
+    sun:(bg,a,b,c)=>`<rect width="100" height="100" fill="${bg}"/>
+      <g transform="translate(50 50)">${Array.from({length:16},(_,i)=>`<path d="M-5 -16L0 -48L5 -16Z" fill="${i%2?a:b}" transform="rotate(${i*22.5})"/>`).join('')}
+      <circle r="17" fill="${c}"/><circle r="10" fill="${bg}"/><circle r="4" fill="${c}"/></g>`
+  };
+
+  const turns=[
+    {k:'star',    pal:[C.g1,C.g3,C.g2,C.deep],  tag:'El punto de partida', t:'Madrid, en gris',
+     b:'Era diseñadora de moda en Madrid. De casa al trabajo y del trabajo a casa: me sentía desdichada y asfixiada por una vida gris, y la gran ciudad no me daba lo que yo quería.'},
+    {k:'quatrefoil',pal:[C.cobalt,C.white,C.g2,C.deep],tag:'El giro', t:'Llega la pandemia',
+     b:'Por primera vez tuve tiempo de pararme a pensar. Mi vida no podía seguir siendo eso, y decidí cambiarla de verdad.'},
+    {k:'diamonds', pal:[C.cobalt,C.ochre,C.white,C.clay],tag:'El salto', t:'Un bootcamp de UX/UI',
+     b:'Di el salto al mundo digital. Aprendí un oficio nuevo: entender a las personas que usan las cosas y diseñarlas para ellas.'},
+    {k:'daisy',    pal:[C.white,C.ochre,C.green,C.clay],tag:'La primavera', t:'Margarita y el pueblo',
+     b:'Adopté a mi perra, Margarita, cuando me sentía como un descampado: llegó como las margaritas que crecen en los sitios más feos. Me hice freelance y volví al pueblo de mi infancia: campo, huerto, familia cerca.'},
+    {k:'weave',    pal:[C.white,C.cobalt,C.green,C.clay],tag:'El reto', t:'La hipoteca y su tabla enorme',
+     b:'Un préstamo hipotecario, con muchos datos metidos por muchas personas y de forma asíncrona. Negocio quería una tabla enorme; yo busqué flujos menos cargados que además pudieran aprobar.'},
+    {k:'sun',      pal:[C.ochre,C.cobalt,C.clay,C.deep],tag:'El efecto', t:'Un flujo que se hizo patrón',
+     b:'Para resolverlo repensé los patrones de navegación del design system para usuario empleado: auditoría, documentación nueva y, al ver que cubría otros proyectos, mi flujo quedó como patrón.'}
+  ];
+
+  const wall=document.getElementById('wall');
+  turns.forEach((x,i)=>{
+    const [bg,a,b,c]=x.pal;
+    const btn=document.createElement('button');
+    btn.className='tile'; btn.setAttribute('aria-pressed','false');
+    btn.setAttribute('aria-label',`Azulejo ${i+1}: ${x.t}. Pulsa para girar`);
+    btn.innerHTML=`<div class="inner">
+      <div class="face">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${patterns[x.k](bg,a,b,c)}</svg>
+        <span class="num">${i+1}</span><span class="flip">girar</span>
+        <div class="label"><small>${x.tag}</small><strong>${x.t}</strong></div>
+      </div>
+      <div class="back"><h2>${x.t}</h2><p>${x.b}</p></div>
+    </div>`;
+    btn.addEventListener('click',()=>btn.setAttribute('aria-pressed',btn.getAttribute('aria-pressed')==='true'?'false':'true'));
+    wall.appendChild(btn);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Victoria Martínez — Bio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream: #FFF6EA;
+    --sky-top: #FBE1CC;
+    --butter: #FCE6B0;
+    --sun: #FFD27A;
+    --peach: #FFC9A8;
+    --apricot: #F7A98A;
+    --coral: #E9826A;
+    --terracotta: #C9654B;
+    --toile: #B9644E;      /* engraving ink */
+    --heading: #A9523D;    /* the one colour for every heading */
+    --sage: #BFD9B3;
+    --sage-deep: #9CC39A;
+    --ink: #4A3530;
+    --ink-soft: #7A5E55;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "DM Sans", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero { position: relative; height: 230vh; }           /* scroll runway for the tractor */
+  .hero-stage {
+    position: sticky; top: 0; height: 100vh; overflow: hidden;
+    background: linear-gradient(var(--sky-top), var(--cream) 60%);
+  }
+  .landscape, .foreground { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .foreground { z-index: 3; pointer-events: none; }
+  .layer { will-change: transform; transform: translateY(calc(var(--p, 0) * var(--depth) * 1px)); }
+
+  .hero-copy {
+    position: absolute; z-index: 4;
+    top: clamp(4.5rem, 12vh, 8rem); left: clamp(1.5rem, 7vw, 7rem); right: 1.5rem;
+    max-width: 52rem;
+    opacity: calc(1 - var(--p, 0) * 1.6);
+    transform: translateY(calc(var(--p, 0) * -60px));
+    text-shadow: 0 0 2px var(--cream), 0 0 14px var(--cream), 0 0 24px var(--cream);
+  }
+  .eyebrow {
+    display: inline-block; font-weight: 500; font-size: .85rem; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--terracotta);
+    background: rgba(255,246,234,.85); border: 1px solid rgba(185,100,78,.35);
+    padding: .35rem .8rem; border-radius: 99px; margin-bottom: 1.1rem; text-shadow: none;
+  }
+  h1 {
+    font-size: clamp(2.6rem, 8.4vw, 7.4rem); line-height: .98; letter-spacing: -.01em;
+  }
+  h1, h2, h3 { font-family: "Cinzel Decorative", "Cinzel", Georgia, serif; font-weight: 700; color: var(--heading); }
+  h1 em, h2 em { font-style: normal; font-weight: inherit; color: inherit; }
+  .hero-copy p { margin-top: 1.1rem; font-size: clamp(1rem, 1.4vw, 1.2rem); line-height: 1.55; color: var(--ink-soft); max-width: 28rem; }
+
+  .scroll-hint {
+    position: absolute; z-index: 4; left: 50%; bottom: 1.2rem; transform: translateX(-50%);
+    font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--toile);
+    background: rgba(255,246,234,.9); border: 1px solid rgba(185,100,78,.35);
+    padding: .4rem .9rem; border-radius: 99px;
+    opacity: calc(1 - var(--p, 0) * 4);
+  }
+
+  /* The tractor: a real div that drives across with scroll */
+  .tractor {
+    position: absolute; z-index: 2; left: 0; bottom: 6vh;
+    width: 300px;
+    transform: translateX(var(--tx, -120%));
+    will-change: transform;
+  }
+  .tractor svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .tractor .bob { animation: bob .45s ease-in-out infinite alternate; animation-play-state: var(--moving, paused); }
+  @keyframes bob { to { transform: translateY(-1.5px); } }
+  .tractor .wheel { transform-box: fill-box; transform-origin: center; }
+  .puff { animation: puff 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; opacity: 0; }
+  .puff:nth-of-type(2) { animation-delay: .6s; }
+  .puff:nth-of-type(3) { animation-delay: 1.2s; }
+  @keyframes puff { 0%{opacity:.9; transform: translate(0,0) scale(.5)} 100%{opacity:0; transform: translate(-26px,-30px) scale(1.6)} }
+
+  /* ---------- ABOUT ---------- */
+  .about { position: relative; padding: clamp(4rem, 10vw, 8rem) clamp(1.5rem, 7vw, 7rem); background: var(--cream); }
+  .about h2 {
+    font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.05; margin-bottom: 3rem;
+  }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: clamp(1.25rem, 3vw, 2.5rem); }
+  .card {
+    border-radius: 28px; padding: clamp(1.75rem, 3.5vw, 2.75rem);
+    position: relative; overflow: hidden;
+    opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s ease;
+  }
+  .card.in { opacity: 1; transform: none; }
+  .card:nth-child(2) { transition-delay: .15s; }
+  .card.pro { background: var(--peach); }
+  .card.fun { background: var(--sage); }
+  .card .icon { width: 52px; height: 52px; margin-bottom: 1.25rem; }
+  .card h3 { font-size: 1.9rem; margin-bottom: 1rem; }
+  .card p { font-size: 1.08rem; line-height: 1.7; }
+  .card::after {
+    content: ""; position: absolute; right: -40px; bottom: -40px; width: 150px; height: 150px; border-radius: 50%;
+    background: rgba(255,255,255,.28);
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    position: relative; background: #FBE1CC; color: var(--ink);
+    padding: clamp(5rem, 10vw, 7rem) clamp(1.5rem, 7vw, 7rem) 2.5rem;
+  }
+  footer .wave { position: absolute; top: -1px; left: 0; width: 100%; height: 60px; }
+  footer h2 { font-size: clamp(2.8rem, 7vw, 5.4rem); line-height: 1; }
+  footer p.lead { margin-top: 1rem; font-size: 1.15rem; max-width: 30rem; opacity: .92; }
+  .links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.25rem; }
+  .btn {
+    display: inline-flex; align-items: center; gap: .6rem;
+    padding: .95rem 1.5rem; border-radius: 99px; text-decoration: none; font-weight: 700;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn svg { width: 20px; height: 20px; }
+  .btn.solid { background: var(--heading); color: var(--cream); }
+  .btn.ghost { border: 2px solid var(--heading); color: var(--heading); }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(74,53,48,.18); }
+  .btn.ghost:hover { background: rgba(169,82,61,.08); }
+  .btn:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+  .fine { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid rgba(169,82,61,.3); font-size: .85rem; opacity: .8; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+
+  @media (max-width: 1000px) { #clouds { display: none; } }   /* keep the sky clear behind the big title */
+  @media (max-width: 640px) { .hero { height: 200vh; } }
+  @media (prefers-reduced-motion: reduce) {
+    .tractor .bob, .puff { animation: none; }
+    .card { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Shared Toile de Jouy engraving patterns (used by every SVG on the page) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="tj-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#B9644E" stroke-width="1.1"/>
+    </pattern>
+    <pattern id="tj-lines" width="8" height="5" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="2.5" x2="8" y2="2.5" stroke="#B9644E" stroke-width=".8"/>
+    </pattern>
+    <pattern id="tj-dots" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#B9644E"/><circle cx="5.5" cy="5.5" r=".8" fill="#B9644E"/>
+    </pattern>
+    <pattern id="tj-roof" width="10" height="4" patternUnits="userSpaceOnUse">
+      <rect width="10" height="4" fill="#F4BFA2"/><line x1="0" y1="3.4" x2="10" y2="3.4" stroke="#B9644E" stroke-width=".8"/>
+    </pattern>
+    <linearGradient id="tj-fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="tj-skymask"><rect x="0" y="330" width="1440" height="240" fill="url(#tj-fade)"/></mask>
+
+    <!-- engraved sunflower, drawn at 100 × 130 -->
+    <symbol id="sunflower" viewBox="0 0 100 130" overflow="visible">
+      <g stroke="#B9644E" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round">
+        <path d="M50 70 C52 95 48 110 50 130" fill="none" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+        <path d="M50 96 C64 84 82 86 90 94 C78 102 62 104 50 96Z" fill="#CFE0C0" vector-effect="non-scaling-stroke"/>
+        <path d="M58 92 L84 93" fill="none" vector-effect="non-scaling-stroke"/>
+        <path d="M49 108 C36 98 18 100 10 108 C22 116 38 116 49 108Z" fill="#CFE0C0" vector-effect="non-scaling-stroke"/>
+        <g id="petals" fill="#FFD98A"></g>
+        <circle cx="50" cy="45" r="17" fill="#D79A6A" vector-effect="non-scaling-stroke"/>
+        <circle cx="50" cy="45" r="17" fill="url(#tj-dots)" stroke="none"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <div class="hero-stage">
+
+    <svg class="landscape" id="landscape" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <!-- sky: clouds, sun, birds, engraved horizon lines -->
+      <g class="layer" style="--depth:110" id="sky">
+        <rect x="0" y="330" width="1440" height="240" fill="url(#tj-lines)" opacity=".28" mask="url(#tj-skymask)"/>
+        <g id="sun" transform="translate(1180 190)"></g>
+        <g id="clouds"></g>
+        <g fill="none" stroke="#B9644E" stroke-width="1.3" stroke-linecap="round">
+          <path d="M880 150 q7 -7 14 0 q7 -7 14 0"/><path d="M920 122 q5 -5 10 0 q5 -5 10 0"/>
+          <path d="M960 168 q6 -6 12 0 q6 -6 12 0"/><path d="M420 120 q5 -5 10 0 q5 -5 10 0"/>
+        </g>
+      </g>
+
+      <!-- distant ridge -->
+      <g class="layer" style="--depth:60">
+        <path d="M0 548 Q200 520 420 538 T840 530 T1240 526 T1440 540 V640 H0Z" fill="#F6D9C6" stroke="#B9644E" stroke-width="1.2"/>
+        <path d="M0 548 Q200 520 420 538 T840 530 T1240 526 T1440 540 V640 H0Z" fill="url(#tj-hatch)" opacity=".28"/>
+      </g>
+
+      <!-- village on its hill -->
+      <g class="layer" style="--depth:35" id="village"></g>
+
+      <!-- tree line -->
+      <g class="layer" style="--depth:20" id="trees"></g>
+
+      <!-- sunflower field + tractor track -->
+      <g id="field">
+        <path d="M0 630 Q360 618 720 626 T1440 622 V900 H0Z" fill="#F9E2A6" stroke="#B9644E" stroke-width="1.2"/>
+        <path d="M0 812 Q360 804 720 810 T1440 806 V866 Q1080 874 720 868 T0 870Z" fill="#F4D2B5" stroke="#B9644E" stroke-width="1.2"/>
+        <path d="M0 830 Q360 822 720 828 T1440 824 M0 850 Q360 842 720 848 T1440 844" fill="none" stroke="#B9644E" stroke-width="1" stroke-dasharray="10 7" opacity=".7"/>
+        <g id="rows"></g>
+      </g>
+    </svg>
+
+    <div class="hero-copy">
+      <span class="eyebrow">Hello there ☀︎</span>
+      <h1>Victoria <em>Martínez</em></h1>
+      <p>UX &amp; product designer turning messy problems into calm, human interfaces — with a soft spot for slow summers, small villages and well-made things.</p>
+    </div>
+
+    <!-- The tractor (a div) — driven across the screen by scroll -->
+    <div class="tractor" id="tractor" role="img" aria-label="A tractor pulling a hay trailer through the sunflower field">
+      <svg viewBox="0 0 300 110">
+        <circle class="puff" cx="247" cy="8" r="6" fill="#FFF6EA" stroke="#B9644E" stroke-width="1"/>
+        <circle class="puff" cx="247" cy="8" r="6" fill="#FFF6EA" stroke="#B9644E" stroke-width="1"/>
+        <circle class="puff" cx="247" cy="8" r="6" fill="#FFF6EA" stroke="#B9644E" stroke-width="1"/>
+        <g class="bob" stroke="#B9644E" stroke-width="1.6" stroke-linejoin="round">
+          <!-- trailer -->
+          <rect x="4" y="62" width="112" height="14" rx="2" fill="#F4BFA2"/>
+          <rect x="4" y="62" width="112" height="14" rx="2" fill="url(#tj-hatch)" stroke="none" opacity=".55"/>
+          <rect x="12" y="38" width="44" height="24" rx="4" fill="#FBE3A6"/><rect x="12" y="38" width="44" height="24" rx="4" fill="url(#tj-lines)" stroke="none" opacity=".6"/>
+          <rect x="60" y="38" width="44" height="24" rx="4" fill="#FBE3A6"/><rect x="60" y="38" width="44" height="24" rx="4" fill="url(#tj-lines)" stroke="none" opacity=".6"/>
+          <rect x="36" y="15" width="44" height="23" rx="4" fill="#FFF0C4"/><rect x="36" y="15" width="44" height="23" rx="4" fill="url(#tj-lines)" stroke="none" opacity=".4"/>
+          <path d="M116 70 H152" fill="none" stroke-width="3" stroke-linecap="round"/>
+          <!-- cab -->
+          <rect x="170" y="10" width="54" height="8" rx="2" fill="#F4BFA2"/>
+          <path d="M176 18 h44 v36 h-44Z" fill="#FFF6EA"/>
+          <path d="M180 22 h36 v28 h-36Z M198 22 v28" fill="none" stroke-width="1"/>
+          <!-- body & hood -->
+          <path d="M150 54 h132 a8 8 0 0 1 8 8 v12 h-140Z" fill="#F2A48C"/>
+          <path d="M224 34 h44 a10 10 0 0 1 10 10 v10 h-54Z" fill="#F2A48C"/>
+          <path d="M150 64 h140 v10 h-140Z M224 46 h54 v8 h-54Z" fill="url(#tj-hatch)" stroke="none" opacity=".6"/>
+          <path d="M236 40 v12 M244 40 v12 M252 40 v12" fill="none" stroke-width="1"/>
+          <rect x="244" y="4" width="6" height="30" rx="2" fill="#FFF6EA"/>
+          <circle cx="283" cy="60" r="3.5" fill="#FFD98A"/>
+        </g>
+        <!-- wheels (data-r = radius in viewBox units, for correct rolling) -->
+        <g class="wheel" data-r="14" stroke="#B9644E">
+          <circle cx="36" cy="92" r="14" fill="#FFF6EA" stroke-width="3" stroke-dasharray="3 2.5"/>
+          <circle cx="36" cy="92" r="9" fill="none" stroke-width="1.2"/>
+          <path d="M36 83 v18 M27 92 h18" stroke-width="1.2"/><circle cx="36" cy="92" r="3" fill="#FFD98A" stroke-width="1"/>
+        </g>
+        <g class="wheel" data-r="14" stroke="#B9644E">
+          <circle cx="86" cy="92" r="14" fill="#FFF6EA" stroke-width="3" stroke-dasharray="3 2.5"/>
+          <circle cx="86" cy="92" r="9" fill="none" stroke-width="1.2"/>
+          <path d="M86 83 v18 M77 92 h18" stroke-width="1.2"/><circle cx="86" cy="92" r="3" fill="#FFD98A" stroke-width="1"/>
+        </g>
+        <g class="wheel" data-r="28" stroke="#B9644E">
+          <circle cx="186" cy="78" r="27" fill="#FFF6EA" stroke-width="4" stroke-dasharray="4 3"/>
+          <circle cx="186" cy="78" r="20" fill="url(#tj-hatch)" stroke-width="1.2" opacity=".9"/>
+          <circle cx="186" cy="78" r="20" fill="none" stroke-width="1.2"/>
+          <path d="M186 58 v40 M166 78 h40 M172 64 l28 28 M200 64 l-28 28" stroke-width="1.4"/>
+          <circle cx="186" cy="78" r="7" fill="#FFD98A" stroke-width="1.2"/>
+        </g>
+        <g class="wheel" data-r="16" stroke="#B9644E">
+          <circle cx="266" cy="90" r="15" fill="#FFF6EA" stroke-width="3" stroke-dasharray="3 2.5"/>
+          <circle cx="266" cy="90" r="10" fill="none" stroke-width="1.2"/>
+          <path d="M266 80 v20 M256 90 h20" stroke-width="1.2"/><circle cx="266" cy="90" r="3.5" fill="#FFD98A" stroke-width="1"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- front row of sunflowers, in front of the tractor -->
+    <svg class="foreground" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g id="front"></g>
+    </svg>
+
+    <div class="scroll-hint">Scroll ↓</div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <h2>A little <em>about me</em></h2>
+  <div class="cards">
+    <article class="card pro">
+      <svg class="icon" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#FFF6EA"/><path d="M16 20h20v16H16z" fill="none" stroke="#C9654B" stroke-width="3" stroke-linejoin="round"/><path d="M21 20v-3h10v3" fill="none" stroke="#C9654B" stroke-width="3"/></svg>
+      <h3>Professionally</h3>
+      <p>I'm a UX and product designer who loves the space between research and pixels. I work end-to-end — from interviews and journey maps to design systems and polished, accessible interfaces — and lately I've been prototyping with AI to test ideas faster and get them in front of real people sooner. I care about clarity, kindness in microcopy, and building things teams actually enjoy maintaining.</p>
+    </article>
+    <article class="card fun">
+      <svg class="icon" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#FFF6EA"/><circle cx="26" cy="26" r="8" fill="#FFD27A"/><g stroke="#E9826A" stroke-width="3" stroke-linecap="round"><path d="M26 10v5M26 37v5M10 26h5M37 26h5M15 15l3 3M34 34l3 3M15 37l3-3M34 18l3-3"/></g></svg>
+      <h3>Fun facts</h3>
+      <p>I'd trade any city skyline for a whitewashed village and a long lunch in the shade. I collect hand-painted tiles, I'm convinced every road trip needs at least one unplanned detour, and I'll happily tell you which summer fruit is the best (it's apricots — this isn't up for debate). When I'm not designing, I'm probably sketching landscapes, chasing sunsets or trying to keep a very ambitious balcony garden alive.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer id="contact">
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0 H1440 V20 Q1080 60 720 30 T0 30Z" fill="var(--cream)"/>
+  </svg>
+  <h2>Contact me</h2>
+  <p class="lead">Got a project, an idea, or just want to swap summer recommendations? I'd love to hear from you.</p>
+  <div class="links">
+    <a class="btn solid" href="mailto:victoriamartinez.ram@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      Send me an email
+    </a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/your-linkedin-handle" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm7 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4V9.5Z"/></svg>
+      LinkedIn
+    </a>
+  </div>
+  <div class="fine"><span>© 2026 Victoria Martínez</span><span>Made with sunshine &amp; a slow tractor 🚜</span></div>
+</footer>
+
+<script>
+/* ============ Toile de Jouy landscape, drawn once ============ */
+(() => {
+  const INK = '#B9644E';
+  let seed = 11;
+  const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const $ = id => document.getElementById(id);
+
+  // sunflower petals
+  let petals = '';
+  for (let i = 0; i < 16; i++) {
+    const a = i * 22.5;
+    petals += `<ellipse cx="50" cy="${i % 2 ? 22 : 20}" rx="6.5" ry="${i % 2 ? 14 : 16}" transform="rotate(${a} 50 45)" vector-effect="non-scaling-stroke"/>`;
+  }
+  $('petals').innerHTML = petals;
+
+  // engraved sun
+  let sun = '';
+  for (let i = 0; i < 28; i++) {
+    const a = i / 28 * Math.PI * 2, r2 = i % 2 ? 84 : 98;
+    sun += `<line x1="${Math.cos(a) * 66}" y1="${Math.sin(a) * 66}" x2="${Math.cos(a) * r2}" y2="${Math.sin(a) * r2}"/>`;
+  }
+  $('sun').innerHTML = `<g stroke="${INK}" stroke-width="1.2" stroke-linecap="round">${sun}</g>
+    <circle r="56" fill="#FFE2A0" stroke="${INK}" stroke-width="1.4"/>
+    <circle r="56" fill="url(#tj-lines)" opacity=".35"/>`;
+
+  // clouds with hatched undersides
+  const cloud = (cx, cy, w, id) => {
+    const n = 4 + Math.round(R() * 2), x0 = cx - w / 2;
+    const ws = [...Array(n)].map((_, i) => .5 + (1 - Math.abs((i + .5) / n - .5) * 2) * 1.1 + R() * .25);
+    const sum = ws.reduce((a, b) => a + b, 0);
+    let d = `M${x0} ${cy}`, x = x0;
+    ws.forEach(wi => {                                   // overlapping puffs, bigger in the middle
+      const seg = w * wi / sum, r = seg * .6;
+      x += seg;
+      d += ` A${r.toFixed(1)} ${r.toFixed(1)} 0 1 1 ${x.toFixed(1)} ${cy}`;
+    });
+    d += 'Z';
+    return `<clipPath id="${id}"><path d="${d}"/></clipPath>
+      <path d="${d}" fill="#FFF8EE" stroke="${INK}" stroke-width="1.3"/>
+      <rect x="${x0}" y="${cy - w * .13}" width="${w}" height="${w * .14}" fill="url(#tj-lines)" clip-path="url(#${id})" opacity=".8"/>`;
+  };
+  $('clouds').innerHTML =
+    cloud(1300, 370, 230, 'c1') + cloud(1370, 92, 150, 'c2') + cloud(1050, 450, 150, 'c3');
+
+  // village hill
+  const hillY = x => { const t = Math.min(1, Math.max(0, (x - 150) / 1230)); return 590 - 82 * Math.pow(Math.sin(Math.PI * t), .8); };
+  let hill = 'M80 640';
+  for (let x = 80; x <= 1440; x += 20) hill += ` L${x} ${hillY(x).toFixed(1)}`;
+  hill += ' L1440 640Z';
+
+  const house = (x, base, w, h) => {
+    let s = `<rect x="${x}" y="${base - h}" width="${w}" height="${h}" fill="#FFFBF4" stroke="${INK}" stroke-width="1.2"/>`;
+    s += `<rect x="${x + w * .68}" y="${base - h}" width="${w * .32}" height="${h}" fill="url(#tj-hatch)" opacity=".45"/>`;
+    if (R() < .72) {
+      const peak = 6 + R() * 6;
+      s += `<path d="M${x - 2} ${base - h} L${x + w * (.35 + R() * .3)} ${base - h - peak} L${x + w + 2} ${base - h}Z" fill="url(#tj-roof)" stroke="${INK}" stroke-width="1.1"/>`;
+    } else {
+      s += `<rect x="${x - 1}" y="${base - h - 3}" width="${w + 2}" height="3" fill="#FFFBF4" stroke="${INK}" stroke-width="1"/>`;
+    }
+    const wins = Math.max(1, Math.floor(w / 15));
+    for (let i = 0; i < wins; i++) {
+      if (R() < .75) s += `<rect x="${x + 5 + i * (w - 10) / wins}" y="${base - h + 5}" width="4" height="5" fill="${INK}" opacity=".75"/>`;
+    }
+    if (h > 22 && R() < .4) s += `<path d="M${x + w * .3} ${base} v-9 a3 3 0 0 1 6 0 v9Z" fill="#F4BFA2" stroke="${INK}" stroke-width="1"/>`;
+    return s;
+  };
+  const rowOfHouses = (r) => {
+    let s = '', x = 190 + r * 18 + R() * 20;
+    const end = 1350 - r * 20;
+    while (x < end) {
+      const w = 24 + R() * 34, h = 15 + R() * 15;
+      const base = hillY(x + w / 2) + 16 + r * 19 + R() * 4;
+      const inChurch = r < 2 && x > 955 && x < 1080;
+      if (base < 632 && !inChurch && R() < .9) s += house(x, base, w, h);
+      x += w - 2 + R() * 6;
+    }
+    return s;
+  };
+  const cb = hillY(1010) + 22;
+  const church = `
+    <g stroke="${INK}" stroke-width="1.3">
+      <rect x="955" y="${cb - 42}" width="80" height="42" fill="#FFFBF4"/>
+      <path d="M951 ${cb - 42} L995 ${cb - 62} L1039 ${cb - 42}Z" fill="url(#tj-roof)"/>
+      <rect x="1035" y="${cb - 118}" width="28" height="118" fill="#FFFBF4"/>
+      <rect x="1052" y="${cb - 118}" width="11" height="118" fill="url(#tj-hatch)" opacity=".45" stroke="none"/>
+      <path d="M1041 ${cb - 96} v-10 a3 3 0 0 1 6 0 v10Z M1051 ${cb - 96} v-10 a3 3 0 0 1 6 0 v10Z" fill="${INK}" opacity=".8"/>
+      <rect x="1032" y="${cb - 122}" width="34" height="5" fill="#FFFBF4"/>
+      <path d="M1036 ${cb - 122} Q1049 ${cb - 160} 1062 ${cb - 122}Z" fill="#F4BFA2"/>
+      <path d="M1036 ${cb - 122} Q1049 ${cb - 160} 1062 ${cb - 122}Z" fill="url(#tj-lines)" stroke="none"/>
+      <path d="M1049 ${cb - 150} v-16 M1044 ${cb - 160} h10" fill="none" stroke-width="1.6"/>
+      <circle cx="1049" cy="${cb - 72}" r="5" fill="#FFD98A"/>
+      <path d="M985 ${cb} v-16 a7 7 0 0 1 14 0 v16Z" fill="#F4BFA2"/>
+      <!-- second small tower -->
+      <rect x="868" y="${hillY(880) - 50}" width="14" height="70" fill="#FFFBF4"/>
+      <path d="M866 ${hillY(880) - 50} L875 ${hillY(880) - 76} L884 ${hillY(880) - 50}Z" fill="url(#tj-roof)"/>
+    </g>`;
+  $('village').innerHTML =
+    `<path d="${hill}" fill="#FBE7D3" stroke="${INK}" stroke-width="1.3"/>
+     <path d="${hill}" fill="url(#tj-dots)" opacity=".25"/>` +
+    rowOfHouses(0) + rowOfHouses(1) + church + rowOfHouses(2) + rowOfHouses(3);
+
+  // tree line
+  let trees = '';
+  for (let x = -30; x < 1480; x += 26 + R() * 22) {
+    const r = 14 + R() * 16, y = 626 - R() * 8;
+    trees += `<ellipse cx="${x}" cy="${y}" rx="${r * 1.2}" ry="${r}" fill="#CFE0C0" stroke="${INK}" stroke-width="1.1"/>
+              <ellipse cx="${x + 3}" cy="${y + 3}" rx="${r}" ry="${r * .8}" fill="url(#tj-dots)" opacity=".55"/>`;
+    if (R() < .12) trees += `<path d="M${x + 10} 628 C${x + 2} 600 ${x + 8} 570 ${x + 14} 562 C${x + 20} 570 ${x + 26} 600 ${x + 18} 628Z" fill="#B7D2A8" stroke="${INK}" stroke-width="1.1"/>`;
+  }
+  $('trees').innerHTML = trees;
+
+  // sunflower rows, far → near
+  const flower = (x, y, s) => `<use href="#sunflower" x="${(x - s / 2).toFixed(1)}" y="${(y - s * .45).toFixed(1)}" width="${s.toFixed(1)}" height="${(s * 1.3).toFixed(1)}"/>`;
+  let rows = '';
+  const N = 11;
+  for (let j = 0; j < N; j++) {
+    const e = Math.pow(j / (N - 1), 2);
+    const y = 646 + e * 130, s = 7 + e * 48;
+    const step = s * (s < 16 ? 1.35 : 1.05);
+    for (let x = -R() * step; x < 1460; x += step) {
+      const fx = x + R() * step * .3, fy = y + R() * s * .12;
+      if (s < 16) {
+        rows += `<circle cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" r="${(s * .42).toFixed(1)}" fill="#FFD98A" stroke="${INK}" stroke-width=".8"/>
+                 <circle cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" r="${(s * .16).toFixed(1)}" fill="${INK}" opacity=".7"/>`;
+      } else rows += flower(fx, fy, s);
+    }
+  }
+  $('rows').innerHTML = rows;
+
+  // front row: big sunflowers & grass that the tractor passes behind
+  let front = '';
+  for (let x = 40 + R() * 60; x < 1440; x += 150 + R() * 120) {
+    const s = 70 + R() * 30;
+    front += flower(x, 868 + R() * 14, s);
+  }
+  for (let x = 0; x < 1440; x += 9 + R() * 10) {
+    const h = 14 + R() * 22, lean = (R() - .5) * 14;
+    front += `<path d="M${x} 905 Q${x + lean * .4} ${900 - h * .6} ${x + lean} ${900 - h}" fill="none" stroke="${INK}" stroke-width="1.1" stroke-linecap="round"/>`;
+  }
+  $('front').innerHTML = front;
+})();
+
+/* ============ Scroll-driven tractor ============ */
+const hero = document.getElementById('hero');
+const tractor = document.getElementById('tractor');
+const stage = hero.querySelector('.hero-stage');
+const wheels = [...tractor.querySelectorAll('.wheel')];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let stopTimer;
+
+function layout() {
+  // match the SVG's "xMidYMax slice" scale so the tractor sits on the track
+  const W = stage.clientWidth, H = stage.clientHeight;
+  const s = Math.max(W / 1440, H / 900);
+  const w = Math.min(Math.max(220, 340 * s), W * .62);
+  tractor.style.width = w + 'px';
+  tractor.style.bottom = ((900 - 852) * s - w * (4 / 300)) + 'px';
+}
+
+function update() {
+  const rect = hero.getBoundingClientRect();
+  const runway = hero.offsetHeight - innerHeight;
+  const p = Math.min(1, Math.max(0, -rect.top / runway));
+  stage.style.setProperty('--p', p.toFixed(4));
+
+  // drive from fully off-screen left to fully off-screen right
+  const w = tractor.offsetWidth;
+  const x = -w + p * (innerWidth + w);
+  tractor.style.setProperty('--tx', x + 'px');
+
+  // each wheel rolls according to its own radius
+  const unit = w / 300, dist = x + w;
+  wheels.forEach(el => {
+    const deg = dist / (el.dataset.r * unit) * 180 / Math.PI;
+    el.style.transform = `rotate(${deg}deg)`;
+  });
+
+  if (!reduce) {
+    tractor.style.setProperty('--moving', 'running');
+    clearTimeout(stopTimer);
+    stopTimer = setTimeout(() => tractor.style.setProperty('--moving', 'paused'), 150);
+  }
+}
+
+let ticking = false;
+addEventListener('scroll', () => {
+  if (!ticking) { requestAnimationFrame(() => { update(); ticking = false; }); ticking = true; }
+}, { passive: true });
+addEventListener('resize', () => { layout(); update(); });
+layout(); update();
+
+// reveal cards
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.2 });
+document.querySelectorAll('.card').forEach(c => io.observe(c));
+</script>
+</body>
+</html>

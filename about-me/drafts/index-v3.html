@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Victoria Martínez — Bio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream: #FFF1D9;
+    --sky-top: #B7DCE2;
+    --butter: #EBCB70;
+    --sun: #F3D47D;
+    --peach: #E7B18E;
+    --apricot: #D78062;
+    --coral: #C9654E;
+    --terracotta: #A64B3D;
+    --toile: #1D5A77;
+    --heading: #1D5A77;
+    --sage: #93A982;
+    --sage-deep: #627D66;
+    --ink: #23465C;
+    --ink-soft: #4B6D79;
+    --footer: #EFC6A8;     /* topsoil */
+  }
+  /* night theme */
+  html.dark {
+    --cream: #101D36;
+    --ink: #F5E6D1;
+    --ink-soft: #C9D7D1;
+    --heading: #F0BF83;
+    --terracotta: #E7A879;
+    --toile: #EFC889;
+    --coral: #DF8D6B;
+    --footer: #2E2840;
+  }
+  html.no-anim *, html.no-anim *::before { transition: none !important; animation: none !important; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "DM Sans", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 1.2s ease, color 1.2s ease;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero { position: relative; height: 230vh; }           /* scroll runway for the tractor */
+  .hero-stage {
+    position: sticky; top: 0; height: 100vh; overflow: hidden;
+    background: radial-gradient(circle at 76% 18%, rgba(255,232,159,.65), transparent 18%), linear-gradient(#9DD1DE 0%, #D6D5BA 60%, #FFF1D9 100%);
+  }
+  .landscape, .foreground, .night-sky, .night-tint, .lights, .celestial { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .dark .landscape { filter: saturate(.68) hue-rotate(8deg) brightness(.82); }
+  .dark .foreground { filter: saturate(.62) hue-rotate(8deg) brightness(.78); }
+  .foreground, .night-tint, .lights, .celestial { z-index: 3; }
+
+  /* ---- night falls ---- */
+  .night-sky {
+    background: radial-gradient(ellipse at 75% 18%, rgba(118,157,189,.22), transparent 20%), linear-gradient(#07142D 0%, #102D52 44%, #2E6380 75%, #A47669 100%);
+    opacity: 0; transition: opacity 1.8s ease;
+  }
+  .night-tint {
+    /* multiplies everything below the horizon (village, field, tractor) into moonlight */
+    background: linear-gradient(transparent calc(var(--horizon, 40%) - 60px), #55538E var(--horizon, 40%));
+    mix-blend-mode: multiply; opacity: 0; transition: opacity 1.8s ease;
+  }
+  .dark .night-sky { opacity: 1; }
+  .dark .night-tint { opacity: .92; }
+  #clouds, #birds { transition: opacity 1.4s ease; }
+  .dark #clouds { opacity: .22; }
+  .dark #birds { opacity: 0; }
+
+  /* lit windows switch on one by one */
+  .lit { opacity: 0; transition: opacity .4s ease; }
+  .dark .lit { opacity: 1; transition: opacity .9s ease var(--d); }
+
+  /* stars */
+  .star { opacity: 0; transition: opacity .4s ease; }
+  .dark .star { opacity: 1; transition: opacity 1.2s ease var(--d); }
+  .star .tw { transform-box: fill-box; transform-origin: center; animation: twinkle var(--t) ease-in-out 2 alternate;   /* finite: stops within 5s */ }
+  @keyframes twinkle { to { transform: scale(.45); opacity: .55; } }
+  .shoot { opacity: 0; }
+  .dark .shoot { animation: shoot 7s ease-in 3s 1; }   /* one shooting star, not a loop */
+  @keyframes shoot { 0% { opacity: 0; transform: translate(0,0); } 2% { opacity: 1; } 9% { opacity: 0; transform: translate(260px, 90px); } 100% { opacity: 0; transform: translate(260px, 90px); } }
+
+  /* sun → moon */
+  .orb-motion { transform-box: fill-box; transform-origin: center; }
+  .switched.dark .orb-motion { animation: dusk 1.8s ease-in-out; }       /* only after a click, not on load */
+  .switched:not(.dark) .orb-motion { animation: dawn 1.8s ease-in-out; }
+  @keyframes dusk { 45% { transform: translateY(70px) scale(.8); } }
+  @keyframes dawn { 45% { transform: translateY(70px) scale(.8); } }
+  .rays { transform-box: fill-box; transform-origin: center; transition: transform 1.4s cubic-bezier(.6,0,.3,1), opacity 1s ease; }
+  .dark .rays { transform: scale(.3) rotate(-140deg); opacity: 0; }
+  .disc { transition: fill 1.6s ease; }
+  .dark .disc { fill: #FBF1DC; }
+  .shade { transform: translate(170px, -120px); transition: transform 1.6s cubic-bezier(.5,0,.2,1) .25s; }
+  .dark .shade { transform: translate(24px, -16px); }
+  .craters, .halo { opacity: 0; transition: opacity 1.4s ease .5s; }
+  .dark .craters { opacity: .7; }
+  .dark .halo { opacity: .14; }
+  .dark .halo.h2 { opacity: .1; }
+
+  /* tractor headlight at night */
+  .beam {
+    position: absolute; z-index: 3; left: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(255,230,160,.85), rgba(255,230,160,0));
+    clip-path: polygon(0 42%, 100% 0, 100% 100%, 0 58%);
+    mix-blend-mode: screen; opacity: 0; transition: opacity 1s ease;
+    transform: translateX(var(--bx, -999px));
+  }
+  .dark .beam { opacity: .75; transition-delay: 1s; }
+  .layer { will-change: transform; transform: translateY(calc(var(--p, 0) * var(--depth) * 1px)); }
+
+  .hero-copy {
+    position: absolute; z-index: 4;
+    top: clamp(4.5rem, 12vh, 8rem); left: clamp(1.5rem, 7vw, 7rem); right: 1.5rem;
+    max-width: 52rem;
+    opacity: calc(1 - var(--p, 0) * 1.6);
+    transform: translateY(calc(var(--p, 0) * -60px)) scale(var(--fit, 1));
+    transform-origin: top left;
+    text-shadow: 0 0 2px var(--cream), 0 0 14px var(--cream), 0 0 24px var(--cream);
+  }
+  .eyebrow {
+    display: inline-block; font-weight: 500; font-size: .85rem; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--terracotta);
+    background: rgba(255,246,234,.85); border: 1px solid rgba(185,100,78,.35);
+    padding: .35rem .8rem; border-radius: 99px; margin-bottom: 1.1rem; text-shadow: none;
+  }
+  /* the eyebrow is the day / night switch */
+  .mode-toggle {
+    font-family: inherit; cursor: pointer; display: inline-grid; place-items: center start;
+    transition: transform .2s ease, box-shadow .2s ease, background-color 1.2s ease, color 1.2s ease, border-color 1.2s ease;
+  }
+  .mode-toggle:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(74,53,48,.15); }
+  .mode-toggle:focus-visible { outline: 3px solid var(--heading); outline-offset: 3px; }
+  .mode-toggle > span { grid-area: 1 / 1; transition: opacity .6s ease, transform .6s ease; }
+  .mode-toggle .night-label { opacity: 0; transform: translateY(6px); }
+  .dark .mode-toggle .day-label { opacity: 0; transform: translateY(-6px); }
+  .dark .mode-toggle .night-label { opacity: 1; transform: none; }
+  .dark .eyebrow, .dark .scroll-hint { background: rgba(30,28,51,.72); border-color: rgba(242,180,154,.4); }
+  h1 {
+    font-size: clamp(2.3rem, 7.2vw, 6.2rem); line-height: .98; letter-spacing: -.01em;
+  }
+  h1, h2, h3 { font-family: "Cinzel Decorative", "Cinzel", Georgia, serif; font-weight: 400; color: var(--heading); }
+  h1 em, h2 em { font-style: normal; font-weight: inherit; color: inherit; }
+  .hero-copy h1 { margin-top: 1.5rem; }
+  .hero-copy p { margin-top: 1.1rem; font-size: clamp(1rem, 1.4vw, 1.2rem); line-height: 1.55; color: var(--ink); max-width: 34rem; }
+
+  .scroll-hint {
+    position: absolute; z-index: 4; left: 50%; bottom: 1.2rem; transform: translateX(-50%);
+    font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--toile);
+    background: rgba(255,246,234,.9); border: 1px solid rgba(185,100,78,.35);
+    padding: .4rem .9rem; border-radius: 99px;
+    opacity: calc(1 - var(--p, 0) * 4);
+    transition: background-color 1.2s ease, color 1.2s ease;
+  }
+
+  /* The tractor: a real div that drives across with scroll */
+  .tractor {
+    position: absolute; z-index: 2; left: 0; bottom: 6vh;
+    width: 300px;
+    transform: translateX(var(--tx, -120%));
+    will-change: transform;
+  }
+  .tractor svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .tractor .bob { animation: bob .45s ease-in-out infinite alternate; animation-play-state: var(--moving, paused); }
+  @keyframes bob { to { transform: translateY(-1.5px); } }
+  .tractor .wheel { transform-box: fill-box; transform-origin: center; }
+  .puff { animation: puff 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; opacity: 0; }
+  .puff:nth-of-type(2) { animation-delay: .6s; }
+  .puff:nth-of-type(3) { animation-delay: 1.2s; }
+  @keyframes puff { 0%{opacity:.9; transform: translate(0,0) scale(.5)} 100%{opacity:0; transform: translate(-26px,-30px) scale(1.6)} }
+
+  /* ---------- ABOUT ---------- */
+  .about { position: relative; padding: clamp(4rem, 10vw, 8rem) clamp(1.5rem, 7vw, 7rem); background: var(--cream); transition: background-color 1.2s ease; }
+  .about h2 {
+    font-size: clamp(2.1rem, 4.3vw, 3.2rem); line-height: 1.05; margin-bottom: 3rem;
+  }
+  .about-text {
+    max-width: 46rem;
+    opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease;
+  }
+  .about-text.in { opacity: 1; transform: none; }
+  .about-text p { font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.8; }
+  .about-text p + p { margin-top: 1.5rem; }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    position: relative; overflow: hidden;
+    background: var(--footer); color: var(--ink); transition: background-color 1.2s ease, color 1.2s ease;
+    padding: 0 clamp(1.5rem, 7vw, 7rem) 2.5rem;
+  }
+  /* underground illustration + the soil surface wave */
+  .subsoil, .soil-night { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .soil-night { background: #4E4C86; mix-blend-mode: multiply; opacity: 0; transition: opacity 1.8s ease; }
+  .dark .soil-night { opacity: .9; }
+  .soil-top { position: absolute; top: -1px; left: 0; width: 100%; height: 211px; z-index: 1; pointer-events: none; }
+
+  /* the garden: seeds that get watered and grow while scrolling */
+  .garden {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+  }
+  .seed { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .plant { display: block; width: 160px; height: 320px; overflow: visible; }
+  .plant .leaf, .plant .head, .plant .seedc { transform: scale(0); }
+  .plant .seedc { transform: none; }
+  .seed h3 {
+    font-family: "Cinzel Decorative", "Cinzel", Georgia, serif; font-weight: 400; color: var(--heading);
+    font-size: 1.35rem; margin-top: 1rem;
+  }
+  .seed p { margin-top: .5rem; font-size: .95rem; line-height: 1.6; max-width: 16rem; }
+
+  .contact-body { position: relative; z-index: 2; margin-top: 3.5rem; }
+
+  @media (max-width: 700px) {
+    /* phones: swipe through the seeds */
+    .garden {
+      grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 64vw;
+      overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+      margin: 0 calc(-1 * clamp(1.5rem, 7vw, 7rem)); padding: 0 1.5rem;
+    }
+    .garden::-webkit-scrollbar { display: none; }
+    .seed { scroll-snap-align: center; }
+  }
+  footer h2 { font-size: clamp(2.4rem, 6vw, 4.6rem); line-height: 1; }
+  footer p.lead { margin-top: 1rem; font-size: 1.15rem; max-width: 30rem; opacity: .92; }
+  .links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+  .btn {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .6rem 1.1rem; border-radius: 99px; text-decoration: none; font-weight: 700; font-size: .9rem;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn svg { width: 16px; height: 16px; }
+  .btn.solid { background: var(--heading); color: var(--cream); }
+  .btn.ghost { border: 2px solid var(--heading); color: var(--heading); }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(74,53,48,.18); }
+  .btn.ghost:hover { background: rgba(169,82,61,.08); }
+  .btn:focus-visible, .garden:focus-visible { outline: 3px solid var(--heading); outline-offset: 3px; }
+  .fine { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid rgba(169,82,61,.3); font-size: .85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+  @media (max-width: 1000px) { #clouds { display: none; } }   /* keep the sky clear behind the big title */
+  @media (max-width: 640px) { .hero { height: 200vh; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .tractor .bob, .puff, .star .tw, .dark .shoot, .orb-motion { animation: none !important; }
+    .about-text { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Shared Toile de Jouy engraving patterns (used by every SVG on the page) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="tj-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#B9644E" stroke-width="1.1"/>
+    </pattern>
+    <pattern id="tj-lines" width="8" height="5" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="2.5" x2="8" y2="2.5" stroke="#B9644E" stroke-width=".8"/>
+    </pattern>
+    <pattern id="tj-dots" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#B9644E"/><circle cx="5.5" cy="5.5" r=".8" fill="#B9644E"/>
+    </pattern>
+    <pattern id="tj-roof" width="10" height="4" patternUnits="userSpaceOnUse">
+      <rect width="10" height="4" fill="#F4BFA2"/><line x1="0" y1="3.4" x2="10" y2="3.4" stroke="#B9644E" stroke-width=".8"/>
+    </pattern>
+    <linearGradient id="tj-fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="tj-skymask"><rect x="-700" y="330" width="2840" height="240" fill="url(#tj-fade)"/></mask>
+
+    <!-- engraved sunflower, drawn at 100 × 130 -->
+    <symbol id="sunflower" viewBox="0 0 100 130" overflow="visible">
+      <g stroke="#B9644E" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round">
+        <path d="M50 70 C52 95 48 110 50 130" fill="none" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+        <path d="M50 96 C64 84 82 86 90 94 C78 102 62 104 50 96Z" fill="#CFE0C0" vector-effect="non-scaling-stroke"/>
+        <path d="M58 92 L84 93" fill="none" vector-effect="non-scaling-stroke"/>
+        <path d="M49 108 C36 98 18 100 10 108 C22 116 38 116 49 108Z" fill="#CFE0C0" vector-effect="non-scaling-stroke"/>
+        <g id="petals" fill="#FFD98A"></g>
+        <circle cx="50" cy="45" r="17" fill="#D79A6A" vector-effect="non-scaling-stroke"/>
+        <circle cx="50" cy="45" r="17" fill="url(#tj-dots)" stroke="none"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <div class="hero-stage">
+
+    <div class="night-sky"></div>
+
+    <svg class="landscape" id="landscape" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <!-- sky: clouds, sun, birds, engraved horizon lines -->
+      <g class="layer" style="--depth:110" id="sky">
+        <rect x="-700" y="330" width="2840" height="240" fill="url(#tj-lines)" opacity=".28" mask="url(#tj-skymask)"/>
+        <g id="clouds"></g>
+        <g id="birds" fill="none" stroke="#B9644E" stroke-width="1.3" stroke-linecap="round">
+          <path d="M880 150 q7 -7 14 0 q7 -7 14 0"/><path d="M920 122 q5 -5 10 0 q5 -5 10 0"/>
+          <path d="M960 168 q6 -6 12 0 q6 -6 12 0"/><path d="M420 120 q5 -5 10 0 q5 -5 10 0"/>
+        </g>
+      </g>
+
+      <!-- distant ridge -->
+      <g class="layer" style="--depth:60">
+        <path d="M-700 540 L0 548 Q200 520 420 538 T840 530 T1240 526 T1440 540 L2140 534 V640 H-700Z" fill="#A6CBD0" stroke="#B9644E" stroke-width="1.2"/>
+        <path d="M-700 540 L0 548 Q200 520 420 538 T840 530 T1240 526 T1440 540 L2140 534 V640 H-700Z" fill="url(#tj-hatch)" opacity=".28"/>
+      </g>
+
+      <!-- village on its hill -->
+      <g class="layer" style="--depth:35" id="village"></g>
+
+      <!-- tree line -->
+      <g class="layer" style="--depth:20" id="trees"></g>
+
+      <!-- sunflower field + tractor track -->
+      <g id="field">
+        <path d="M-700 628 L0 630 Q360 618 720 626 T1440 622 L2140 626 V900 H-700Z" fill="#E6C56B" stroke="#B9644E" stroke-width="1.2"/>
+        <path d="M-700 812 L0 812 Q360 804 720 810 T1440 806 L2140 808 V868 L1440 866 Q1080 874 720 868 T0 870 L-700 870Z" fill="#D99C79" stroke="#B9644E" stroke-width="1.2"/>
+        <path d="M-700 830 L0 830 Q360 822 720 828 T1440 824 L2140 826 M-700 850 L0 850 Q360 842 720 848 T1440 844 L2140 846" fill="none" stroke="#B9644E" stroke-width="1" stroke-dasharray="10 7" opacity=".7"/>
+        <g id="rows"></g>
+      </g>
+    </svg>
+
+    <div class="hero-copy">
+      <button class="eyebrow mode-toggle" id="modeToggle" type="button" aria-label="Good morning, switch to night mode">
+        <span class="day-label">Good morning <span aria-hidden="true">☀︎</span></span>
+        <span class="night-label">Good night <span aria-hidden="true">☾</span></span>
+      </button>
+      <h1>Victoria <em>Martínez</em></h1>
+      <p>Product designer &amp; UX Strategist turning messy problems into calm, human interfaces — working remotely from the village I grew up in, where slower days leave room to understand complex products in depth.</p>
+    </div>
+
+    <!-- The tractor (a div) — driven across the screen by scroll -->
+    <div class="tractor" id="tractor" aria-hidden="true">
+      <svg viewBox="0 0 300 110" focusable="false">
+        <circle class="puff" cx="247" cy="8" r="6" fill="#FFF6EA" stroke="#B9644E" stroke-width="1"/>
+        <circle class="puff" cx="247" cy="8" r="6" fill="#FFF6EA" stroke="#B9644E" stroke-width="1"/>
+        <circle class="puff" cx="247" cy="8" r="6" fill="#FFF6EA" stroke="#B9644E" stroke-width="1"/>
+        <g class="bob" stroke="#B9644E" stroke-width="1.6" stroke-linejoin="round">
+          <!-- trailer -->
+          <rect x="4" y="62" width="112" height="14" rx="2" fill="#F4BFA2"/>
+          <rect x="4" y="62" width="112" height="14" rx="2" fill="url(#tj-hatch)" stroke="none" opacity=".55"/>
+          <rect x="12" y="38" width="44" height="24" rx="4" fill="#FBE3A6"/><rect x="12" y="38" width="44" height="24" rx="4" fill="url(#tj-lines)" stroke="none" opacity=".6"/>
+          <rect x="60" y="38" width="44" height="24" rx="4" fill="#FBE3A6"/><rect x="60" y="38" width="44" height="24" rx="4" fill="url(#tj-lines)" stroke="none" opacity=".6"/>
+          <rect x="36" y="15" width="44" height="23" rx="4" fill="#FFF0C4"/><rect x="36" y="15" width="44" height="23" rx="4" fill="url(#tj-lines)" stroke="none" opacity=".4"/>
+          <path d="M116 70 H152" fill="none" stroke-width="3" stroke-linecap="round"/>
+          <!-- cab -->
+          <rect x="170" y="10" width="54" height="8" rx="2" fill="#F4BFA2"/>
+          <path d="M176 18 h44 v36 h-44Z" fill="#FFF6EA"/>
+          <path d="M180 22 h36 v28 h-36Z M198 22 v28" fill="none" stroke-width="1"/>
+          <!-- body & hood -->
+          <path d="M150 54 h132 a8 8 0 0 1 8 8 v12 h-140Z" fill="#F2A48C"/>
+          <path d="M224 34 h44 a10 10 0 0 1 10 10 v10 h-54Z" fill="#F2A48C"/>
+          <path d="M150 64 h140 v10 h-140Z M224 46 h54 v8 h-54Z" fill="url(#tj-hatch)" stroke="none" opacity=".6"/>
+          <path d="M236 40 v12 M244 40 v12 M252 40 v12" fill="none" stroke-width="1"/>
+          <rect x="244" y="4" width="6" height="30" rx="2" fill="#FFF6EA"/>
+          <circle cx="283" cy="60" r="3.5" fill="#FFD98A"/>
+        </g>
+        <!-- wheels (data-r = radius in viewBox units, for correct rolling) -->
+        <g class="wheel" data-r="14" stroke="#B9644E">
+          <circle cx="36" cy="92" r="14" fill="#FFF6EA" stroke-width="3" stroke-dasharray="3 2.5"/>
+          <circle cx="36" cy="92" r="9" fill="none" stroke-width="1.2"/>
+          <path d="M36 83 v18 M27 92 h18" stroke-width="1.2"/><circle cx="36" cy="92" r="3" fill="#FFD98A" stroke-width="1"/>
+        </g>
+        <g class="wheel" data-r="14" stroke="#B9644E">
+          <circle cx="86" cy="92" r="14" fill="#FFF6EA" stroke-width="3" stroke-dasharray="3 2.5"/>
+          <circle cx="86" cy="92" r="9" fill="none" stroke-width="1.2"/>
+          <path d="M86 83 v18 M77 92 h18" stroke-width="1.2"/><circle cx="86" cy="92" r="3" fill="#FFD98A" stroke-width="1"/>
+        </g>
+        <g class="wheel" data-r="28" stroke="#B9644E">
+          <circle cx="186" cy="78" r="27" fill="#FFF6EA" stroke-width="4" stroke-dasharray="4 3"/>
+          <circle cx="186" cy="78" r="20" fill="url(#tj-hatch)" stroke-width="1.2" opacity=".9"/>
+          <circle cx="186" cy="78" r="20" fill="none" stroke-width="1.2"/>
+          <path d="M186 58 v40 M166 78 h40 M172 64 l28 28 M200 64 l-28 28" stroke-width="1.4"/>
+          <circle cx="186" cy="78" r="7" fill="#FFD98A" stroke-width="1.2"/>
+        </g>
+        <g class="wheel" data-r="16" stroke="#B9644E">
+          <circle cx="266" cy="90" r="15" fill="#FFF6EA" stroke-width="3" stroke-dasharray="3 2.5"/>
+          <circle cx="266" cy="90" r="10" fill="none" stroke-width="1.2"/>
+          <path d="M266 80 v20 M256 90 h20" stroke-width="1.2"/><circle cx="266" cy="90" r="3.5" fill="#FFD98A" stroke-width="1"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- front row of sunflowers, in front of the tractor -->
+    <svg class="foreground" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g id="front"></g>
+    </svg>
+
+    <!-- night layers: moonlight tint, lit windows, headlight, sun/moon & stars -->
+    <div class="night-tint"></div>
+    <svg class="lights" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g class="layer" style="--depth:35" id="lights"></g>
+    </svg>
+    <div class="beam" id="beam"></div>
+    <svg class="celestial" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <mask id="moonmask" maskUnits="userSpaceOnUse" x="-220" y="-220" width="440" height="440">
+          <rect x="-220" y="-220" width="440" height="440" fill="#fff"/>
+          <circle class="shade" r="52" fill="#000"/>
+        </mask>
+        <clipPath id="discclip"><circle r="56"/></clipPath>
+      </defs>
+      <g class="layer" style="--depth:110">
+        <g id="stars"></g>
+        <g transform="translate(560 70)"><line class="shoot" x1="0" y1="0" x2="-70" y2="-24" stroke="#FFF4D8" stroke-width="1.6" stroke-linecap="round"/></g>
+        <g id="orbPos" transform="translate(1180 190)">
+          <g class="orb-motion">
+            <circle class="halo" r="130" fill="#FFF4D8"/>
+            <circle class="halo h2" r="88" fill="#FFF4D8"/>
+            <g id="rays" class="rays" stroke="#B9644E" stroke-width="1.2" stroke-linecap="round"></g>
+            <g mask="url(#moonmask)">
+              <circle class="disc" r="56" fill="#FFE2A0"/>
+              <circle r="56" fill="url(#tj-lines)" opacity=".35"/>
+              <g class="craters" fill="none" stroke="#B9644E" stroke-width="1.1">
+                <circle cx="-22" cy="-14" r="9"/><circle cx="-30" cy="18" r="6"/><circle cx="-6" cy="30" r="4"/><circle cx="-38" cy="-2" r="3"/>
+              </g>
+              <circle r="56" fill="none" stroke="#B9644E" stroke-width="1.4"/>
+            </g>
+            <g clip-path="url(#discclip)"><circle class="shade" r="52" fill="none" stroke="#B9644E" stroke-width="1.4"/></g>
+          </g>
+        </g>
+      </g>
+    </svg>
+
+    <div class="scroll-hint" aria-hidden="true">Scroll ↓</div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <h2>A little <em>about me</em></h2>
+  <div class="about-text">
+    <p>A few years ago I was a fashion designer in Madrid, going from home to work and from work to home, feeling stifled by a grey routine. Then the pandemic hit and I changed course: I did a UX/UI bootcamp, adopted my dog Margarita and went freelance. That freedom took me back to the village I grew up in Andalusia, to daily walks through olive groves and sunflower fields, a garden with a vegetable patch and my family close by after years of travelling the world.</p>
+    <p>Today I'm a UX and product designer who loves complex products and getting to the bottom of them: how they work, their technical limits and possibilities, the business rules, the features on the wish list and, above all, the people who'll use them. I work hand in hand with developers and stay approachable for the whole team, because four eyes see more than two. Remote work gives me the best of both: real collaboration and the quiet, focused time I need to think things through. I love the space between research and pixels, from interviews to design systems and polished, accessible interfaces — and lately I've been prototyping with AI to test ideas faster and get them in front of real people sooner. I care about clarity, flows that lighten the cognitive load, and building things teams actually enjoy maintaining.</p>
+    <p>Margarita turned up when I felt like a patch of wasteland and, like daisies sprouting in the least likely places, made the world kinder and more human. When I'm not working, I'm probably crocheting my own clothes, writing short stories (a couple have even won small contests), training CrossFit for the next competition, catching waves, chasing sunsets or tending my vegetable patch.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer id="contact">
+  <svg class="subsoil" id="subsoil" viewBox="0 0 1440 1300" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+  <div class="soil-night"></div>
+  <svg class="soil-top" viewBox="0 0 1440 211" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0 H1440 V198 Q1080 214 720 200 T0 202Z" fill="var(--cream)" style="transition: fill 1.2s ease"/>
+    <path d="M1440 198 Q1080 214 720 200 T0 202" fill="none" stroke="#B9644E" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+  </svg>
+
+  <h2 class="sr-only" id="how-i-work">How I work</h2>
+  <div class="garden" id="garden" role="region" aria-labelledby="how-i-work">
+    <article class="seed" data-plant="daisy">
+      <svg class="plant" viewBox="0 0 160 320" aria-hidden="true"></svg>
+      <h3>Dig deep</h3>
+      <p>Complex products, understood from the roots: tech limits, business rules and, above all, users.</p>
+    </article>
+    <article class="seed" data-plant="lavender">
+      <svg class="plant" viewBox="0 0 160 320" aria-hidden="true"></svg>
+      <h3>Together</h3>
+      <p>Side by side with devs and open to the whole team: four eyes see more than two.</p>
+    </article>
+    <article class="seed" data-plant="poppy">
+      <svg class="plant" viewBox="0 0 160 320" aria-hidden="true"></svg>
+      <h3>Lighten</h3>
+      <p>Flows with less cognitive load that users can follow and business can say yes to.</p>
+    </article>
+    <article class="seed" data-plant="sunflower">
+      <svg class="plant" viewBox="0 0 160 320" aria-hidden="true"></svg>
+      <h3>Take root</h3>
+      <p>Audited patterns and new docs, until one flow became a pattern other projects reuse.</p>
+    </article>
+  </div>
+
+  <div class="contact-body">
+  <h2>Contact me</h2>
+  <p class="lead">Got a project, an idea, or just want to swap summer recommendations? I'd love to hear from you.</p>
+  <div class="links">
+    <a class="btn solid" href="mailto:victoriamartinez.ram@gmail.com">
+      <svg focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      Send me an email
+    </a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/martinezproductdesign" target="_blank" rel="noopener">
+      <svg focusable="false" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm7 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4V9.5Z"/></svg>
+      LinkedIn<span class="sr-only"> (opens in a new tab)</span>
+    </a>
+  </div>
+  <div class="fine"><span>© 2026 Victoria Martínez</span><span>Made with sunshine &amp; a slow tractor <span aria-hidden="true">🚜</span></span></div>
+  </div>
+</footer>
+
+<script>
+/* ============ Toile de Jouy landscape, drawn once ============ */
+(() => {
+  const INK = '#B9644E';
+  let seed = 11;
+  const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const $ = id => document.getElementById(id);
+
+  // sunflower petals
+  let petals = '';
+  for (let i = 0; i < 16; i++) {
+    const a = i * 22.5;
+    petals += `<ellipse cx="50" cy="${i % 2 ? 22 : 20}" rx="6.5" ry="${i % 2 ? 14 : 16}" transform="rotate(${a} 50 45)" vector-effect="non-scaling-stroke"/>`;
+  }
+  $('petals').innerHTML = petals;
+
+  // engraved sun rays (they spin away when the sun turns into the moon)
+  let rays = '';
+  for (let i = 0; i < 28; i++) {
+    const a = i / 28 * Math.PI * 2, r2 = i % 2 ? 84 : 98;
+    rays += `<line x1="${Math.cos(a) * 66}" y1="${Math.sin(a) * 66}" x2="${Math.cos(a) * r2}" y2="${Math.sin(a) * r2}"/>`;
+  }
+  $('rays').innerHTML = rays;
+
+  // stars
+  let stars = '';
+  for (let i = 0; i < 260; i++) {
+    const x = -600 + R() * 2640, y = 15 + Math.pow(R(), 1.3) * 420, big = R() < .18;
+    const sz = big ? 4 + R() * 3 : .8 + R() * 1.4;
+    const shape = big
+      ? `<path class="tw" d="M0 ${-sz} Q0 0 ${sz} 0 Q0 0 0 ${sz} Q0 0 ${-sz} 0 Q0 0 0 ${-sz}Z" fill="#FFF4D8"/>`
+      : `<circle class="tw" r="${sz.toFixed(1)}" fill="#FFF4D8"/>`;
+    stars += `<g class="star" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" style="--d:${(.6 + R() * 1.6).toFixed(2)}s;--t:${(1.2 + R() * 1.2).toFixed(2)}s">${shape}</g>`;
+  }
+  $('stars').innerHTML = stars;
+
+  // remember what can hide a window, so only visible windows light up at night
+  const blockers = [], windows = [];
+  let houseIndex = 0;
+
+  // clouds with hatched undersides
+  const cloud = (cx, cy, w, id) => {
+    const n = 4 + Math.round(R() * 2), x0 = cx - w / 2;
+    const ws = [...Array(n)].map((_, i) => .5 + (1 - Math.abs((i + .5) / n - .5) * 2) * 1.1 + R() * .25);
+    const sum = ws.reduce((a, b) => a + b, 0);
+    let d = `M${x0} ${cy}`, x = x0;
+    ws.forEach(wi => {                                   // overlapping puffs, bigger in the middle
+      const seg = w * wi / sum, r = seg * .6;
+      x += seg;
+      d += ` A${r.toFixed(1)} ${r.toFixed(1)} 0 1 1 ${x.toFixed(1)} ${cy}`;
+    });
+    d += 'Z';
+    return `<clipPath id="${id}"><path d="${d}"/></clipPath>
+      <path d="${d}" fill="#FFF8EE" stroke="${INK}" stroke-width="1.3"/>
+      <rect x="${x0}" y="${cy - w * .13}" width="${w}" height="${w * .14}" fill="url(#tj-lines)" clip-path="url(#${id})" opacity=".8"/>`;
+  };
+  $('clouds').innerHTML =
+    cloud(1300, 370, 230, 'c1') + cloud(1370, 92, 150, 'c2') + cloud(1050, 450, 150, 'c3');
+
+  // village hill
+  const hillY = x => { const t = Math.min(1, Math.max(0, (x - 150) / 1230)); return 590 - 82 * Math.pow(Math.sin(Math.PI * t), .8); };
+  let hill = 'M80 640';
+  for (let x = 80; x <= 1440; x += 20) hill += ` L${x} ${hillY(x).toFixed(1)}`;
+  hill += ' L1700 600 L1760 640Z';
+
+  const house = (x, base, w, h) => {
+    const idx = houseIndex++;
+    let s = `<rect x="${x}" y="${base - h}" width="${w}" height="${h}" fill="#FFFBF4" stroke="${INK}" stroke-width="1.2"/>`;
+    s += `<rect x="${x + w * .68}" y="${base - h}" width="${w * .32}" height="${h}" fill="url(#tj-hatch)" opacity=".45"/>`;
+    let peak = 3;
+    if (R() < .72) {
+      peak = 6 + R() * 6;
+      s += `<path d="M${x - 2} ${base - h} L${x + w * (.35 + R() * .3)} ${base - h - peak} L${x + w + 2} ${base - h}Z" fill="url(#tj-roof)" stroke="${INK}" stroke-width="1.1"/>`;
+    } else {
+      s += `<rect x="${x - 1}" y="${base - h - 3}" width="${w + 2}" height="3" fill="#FFFBF4" stroke="${INK}" stroke-width="1"/>`;
+    }
+    const wins = Math.max(1, Math.floor(w / 15));
+    for (let i = 0; i < wins; i++) {
+      if (R() < .75) {
+        const wx = x + 5 + i * (w - 10) / wins, wy = base - h + 5;
+        s += `<rect x="${wx}" y="${wy}" width="4" height="5" fill="${INK}" opacity=".75"/>`;
+        windows.push({ x: wx, y: wy, idx });
+      }
+    }
+    blockers.push({ x: x - 2, y: base - h - peak, w: w + 4, h: h + peak, idx });
+    if (h > 22 && R() < .4) s += `<path d="M${x + w * .3} ${base} v-9 a3 3 0 0 1 6 0 v9Z" fill="#F4BFA2" stroke="${INK}" stroke-width="1"/>`;
+    return s;
+  };
+  const rowOfHouses = (r) => {
+    let s = '', x = 190 + r * 18 + R() * 20;
+    const end = 1350 - r * 20;
+    while (x < end) {
+      const w = 24 + R() * 34, h = 15 + R() * 15;
+      const base = hillY(x + w / 2) + 16 + r * 19 + R() * 4;
+      const inChurch = r < 2 && x > 955 && x < 1080;
+      if (base < 632 && !inChurch && R() < .9) s += house(x, base, w, h);
+      x += w - 2 + R() * 6;
+    }
+    return s;
+  };
+  const cb = hillY(1010) + 22;
+  const churchIdx = () => {
+    const idx = houseIndex++;
+    blockers.push({ x: 951, y: cb - 62, w: 88, h: 62, idx }, { x: 1032, y: cb - 160, w: 34, h: 160, idx },
+                  { x: 866, y: hillY(880) - 76, w: 18, h: 96, idx });
+    windows.push({ x: 1041, y: cb - 106, w: 6, h: 10, idx, keep: true }, { x: 1051, y: cb - 106, w: 6, h: 10, idx, keep: true },
+                 { x: 985, y: cb - 16, w: 14, h: 16, idx, keep: true });
+    return '';
+  };
+  const church = `
+    <g stroke="${INK}" stroke-width="1.3">
+      <rect x="955" y="${cb - 42}" width="80" height="42" fill="#FFFBF4"/>
+      <path d="M951 ${cb - 42} L995 ${cb - 62} L1039 ${cb - 42}Z" fill="url(#tj-roof)"/>
+      <rect x="1035" y="${cb - 118}" width="28" height="118" fill="#FFFBF4"/>
+      <rect x="1052" y="${cb - 118}" width="11" height="118" fill="url(#tj-hatch)" opacity=".45" stroke="none"/>
+      <path d="M1041 ${cb - 96} v-10 a3 3 0 0 1 6 0 v10Z M1051 ${cb - 96} v-10 a3 3 0 0 1 6 0 v10Z" fill="${INK}" opacity=".8"/>
+      <rect x="1032" y="${cb - 122}" width="34" height="5" fill="#FFFBF4"/>
+      <path d="M1036 ${cb - 122} Q1049 ${cb - 160} 1062 ${cb - 122}Z" fill="#F4BFA2"/>
+      <path d="M1036 ${cb - 122} Q1049 ${cb - 160} 1062 ${cb - 122}Z" fill="url(#tj-lines)" stroke="none"/>
+      <path d="M1049 ${cb - 150} v-16 M1044 ${cb - 160} h10" fill="none" stroke-width="1.6"/>
+      <circle cx="1049" cy="${cb - 72}" r="5" fill="#FFD98A"/>
+      <path d="M985 ${cb} v-16 a7 7 0 0 1 14 0 v16Z" fill="#F4BFA2"/>
+      <!-- second small tower -->
+      <rect x="868" y="${hillY(880) - 50}" width="14" height="70" fill="#FFFBF4"/>
+      <path d="M866 ${hillY(880) - 50} L875 ${hillY(880) - 76} L884 ${hillY(880) - 50}Z" fill="url(#tj-roof)"/>
+    </g>`;
+  $('village').innerHTML =
+    `<path d="${hill}" fill="#FBE7D3" stroke="${INK}" stroke-width="1.3"/>
+     <path d="${hill}" fill="url(#tj-dots)" opacity=".25"/>` +
+    rowOfHouses(0) + rowOfHouses(1) + churchIdx() + church + rowOfHouses(2) + rowOfHouses(3);
+
+  // tree line
+  let trees = '';
+  for (let x = -630; x < 2080; x += 26 + R() * 22) {
+    const r = 14 + R() * 16, y = 626 - R() * 8;
+    trees += `<ellipse cx="${x}" cy="${y}" rx="${r * 1.2}" ry="${r}" fill="#CFE0C0" stroke="${INK}" stroke-width="1.1"/>
+              <ellipse cx="${x + 3}" cy="${y + 3}" rx="${r}" ry="${r * .8}" fill="url(#tj-dots)" opacity=".55"/>`;
+    if (R() < .12) trees += `<path d="M${x + 10} 628 C${x + 2} 600 ${x + 8} 570 ${x + 14} 562 C${x + 20} 570 ${x + 26} 600 ${x + 18} 628Z" fill="#B7D2A8" stroke="${INK}" stroke-width="1.1"/>`;
+  }
+  $('trees').innerHTML = trees;
+
+  // night: light up the windows nobody can see past
+  const treeTops = [];
+  trees.replace(/<ellipse cx="([\d.-]+)" cy="([\d.-]+)" rx="([\d.]+)" ry="([\d.]+)" fill="#CFE0C0"/g,
+    (_, cx, cy, rx, ry) => treeTops.push([+cx, +cy - 12, +rx, +ry]));
+  let lights = '';
+  windows.forEach(win => {
+    const ww = win.w || 4, wh = win.h || 5, cx = win.x + ww / 2, cy = win.y + wh / 2;
+    const hidden = blockers.some(b => b.idx > win.idx && cx > b.x && cx < b.x + b.w && cy > b.y && cy < b.y + b.h)
+      || treeTops.some(([tx, ty, rx, ry]) => ((cx - tx) / rx) ** 2 + ((cy - ty) / ry) ** 2 < 1.15);
+    if (hidden || (!win.keep && R() < .25)) return;
+    lights += `<g class="lit" style="--d:${(.9 + R() * 1.8).toFixed(2)}s">
+      <circle cx="${cx}" cy="${cy}" r="${Math.min(ww * 2.6, 12)}" fill="#FFD98A" opacity=".22"/>
+      <rect x="${win.x}" y="${win.y}" width="${ww}" height="${wh}" fill="#FFE7A6"/></g>`;
+  });
+  lights += `<g class="lit" style="--d:1.2s"><circle cx="1049" cy="${cb - 72}" r="14" fill="#FFD98A" opacity=".3"/><circle cx="1049" cy="${cb - 72}" r="5" fill="#FFE7A6"/></g>`;
+  $('lights').innerHTML = lights;
+
+  // sunflower rows, far → near
+  const flower = (x, y, s) => `<use href="#sunflower" x="${(x - s / 2).toFixed(1)}" y="${(y - s * .45).toFixed(1)}" width="${s.toFixed(1)}" height="${(s * 1.3).toFixed(1)}"/>`;
+  let rows = '';
+  const N = 11;
+  for (let j = 0; j < N; j++) {
+    const e = Math.pow(j / (N - 1), 2);
+    const y = 646 + e * 130, s = 7 + e * 48;
+    const step = s * (s < 16 ? 1.35 : 1.05);
+    for (let x = -620 - R() * step; x < 2060; x += step) {
+      const fx = x + R() * step * .3, fy = y + R() * s * .12;
+      if (s < 16) {
+        rows += `<circle cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" r="${(s * .42).toFixed(1)}" fill="#FFD98A" stroke="${INK}" stroke-width=".8"/>
+                 <circle cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" r="${(s * .16).toFixed(1)}" fill="${INK}" opacity=".7"/>`;
+      } else rows += flower(fx, fy, s);
+    }
+  }
+  $('rows').innerHTML = rows;
+
+  // front row: big sunflowers & grass that the tractor passes behind
+  let front = '';
+  for (let x = -560 + R() * 60; x < 2040; x += 150 + R() * 120) {
+    const s = 70 + R() * 30;
+    front += flower(x, 868 + R() * 14, s);
+  }
+  for (let x = -600; x < 2040; x += 9 + R() * 10) {
+    const h = 14 + R() * 22, lean = (R() - .5) * 14;
+    front += `<path d="M${x} 905 Q${x + lean * .4} ${900 - h * .6} ${x + lean} ${900 - h}" fill="none" stroke="${INK}" stroke-width="1.1" stroke-linecap="round"/>`;
+  }
+  $('front').innerHTML = front;
+})();
+
+/* ============ Footer: subsoil + garden ============ */
+(() => {
+  const INK = '#B9644E';
+  let seed = 23;
+  const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  // underground strata, pebbles, roots, a worm and a fossil — engraved like the hero
+  const band = (y, amp) => {
+    let d = `M-20 ${y}`;
+    for (let x = 0; x <= 1460; x += 120) d += ` Q${x + 60} ${y + (R() - .5) * amp * 2} ${x + 120} ${y + (R() - .5) * amp}`;
+    return d + ' V1320 H-20Z';
+  };
+  let soil = `<rect x="-20" y="0" width="1480" height="1320" fill="#EFC6A8"/>
+    <rect x="-20" y="0" width="1480" height="1320" fill="url(#tj-dots)" opacity=".22"/>`;
+  [[430, '#F2D0B5', 'tj-lines', .22], [720, '#F5DCC4', 'tj-hatch', .14], [1000, '#F8E6D3', 'tj-dots', .2]].forEach(([y, c, pat, o]) => {
+    const d = band(y, 18);
+    soil += `<path d="${d}" fill="${c}" stroke="${INK}" stroke-width="1.2"/><path d="${d}" fill="url(#${pat})" opacity="${o}"/>`;
+  });
+  // roots hanging from the surface
+  for (let i = 0; i < 14; i++) {
+    let x = R() * 1440, y = 205, d = `M${x.toFixed(0)} ${y}`;
+    const len = 3 + Math.floor(R() * 4);
+    for (let k = 0; k < len; k++) { const nx = x + (R() - .5) * 40, ny = y + 22 + R() * 26; d += ` Q${(x + nx) / 2 + (R() - .5) * 20} ${(y + ny) / 2} ${nx.toFixed(0)} ${ny.toFixed(0)}`; x = nx; y = ny; }
+    soil += `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${(.6 + R() * .7).toFixed(1)}" stroke-linecap="round" opacity=".35"/>`;
+  }
+  // pebbles, mostly toward the edges so text stays readable
+  for (let i = 0; i < 70; i++) {
+    const edge = R() < .75, x = edge ? (R() < .5 ? R() * 260 : 1180 + R() * 260) : R() * 1440;
+    const y = 240 + R() * 1040, rx = 5 + R() * 16, ry = rx * (.55 + R() * .3), rot = (R() * 60 - 30).toFixed(0);
+    soil += `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${rot})">
+      <ellipse rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="${R() < .5 ? '#FBEBDC' : '#E8D3C0'}" stroke="${INK}" stroke-width="1.1"/>
+      <ellipse cx="${(rx * .25).toFixed(1)}" cy="${(ry * .25).toFixed(1)}" rx="${(rx * .7).toFixed(1)}" ry="${(ry * .6).toFixed(1)}" fill="url(#tj-hatch)" opacity=".5"/></g>`;
+  }
+  // worm
+  soil += `<path d="M1250 980 q14 -16 28 0 t28 0 t28 0 t22 -4" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>
+           <path d="M1250 980 q14 -16 28 0 t28 0 t28 0 t22 -4" fill="none" stroke="#F6B3A8" stroke-width="6.5" stroke-linecap="round"/>
+           <circle cx="1354" cy="976" r="1.4" fill="${INK}"/>`;
+  // fossil spiral
+  let sp = 'M0 0';
+  for (let a = 0; a < Math.PI * 6; a += .25) { const r = 1.6 * a; sp += ` L${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`; }
+  soil += `<g transform="translate(1330 960)"><circle r="34" fill="#FBEBDC" stroke="${INK}" stroke-width="1.2"/><path d="${sp}" fill="none" stroke="${INK}" stroke-width="1.1"/></g>`;
+  document.getElementById('subsoil').innerHTML = soil;
+
+  // plants: stem + leaves + flower head, all start hidden and grow with scroll
+  const petals = (n, ry, rx, fill, off) => [...Array(n)].map((_, i) =>
+    `<ellipse cy="${-off}" rx="${rx}" ry="${ry}" transform="rotate(${(360 / n * i).toFixed(1)})" fill="${fill}"/>`).join('');
+  const HEADS = {
+    daisy: `<g stroke="${INK}" stroke-width="1">${petals(12, 9, 3.6, '#FFFBF4', 11)}<circle r="6" fill="#FFD98A"/><circle r="6" fill="url(#tj-dots)"/></g>`,
+    sunflower: `<g stroke="${INK}" stroke-width="1">${petals(14, 11, 5, '#FFD98A', 17)}<circle r="12" fill="#D79A6A"/><circle r="12" fill="url(#tj-dots)" stroke="none"/></g>`,
+    poppy: `<g stroke="${INK}" stroke-width="1.1"><path d="M-17 -2 C-22 -24 -6 -30 0 -19 C6 -30 22 -24 17 -2 C10 7 -10 7 -17 -2Z" fill="#F4A28C"/>
+            <path d="M-17 -2 C-22 -24 -6 -30 0 -19 C6 -30 22 -24 17 -2 C10 7 -10 7 -17 -2Z" fill="url(#tj-hatch)" stroke="none" opacity=".45"/>
+            <path d="M0 -19 V2" fill="none"/><circle cy="-4" r="3.5" fill="${INK}"/></g>`,
+    lavender: `<g stroke="${INK}" stroke-width=".9">${[...Array(7)].map((_, k) =>
+              `<ellipse cx="${k % 2 ? 3 : -3}" cy="${-k * 7.5}" rx="4.6" ry="6" fill="#D9C6EA"/>`).join('')}</g>`,
+  };
+  const SHAPES = {
+    daisy: { top: 100, leaves: [168, 138] },
+    lavender: { top: 82, leaves: [176, 152, 128] },
+    poppy: { top: 92, leaves: [166, 132] },
+    sunflower: { top: 56, leaves: [172, 142, 112] },
+  };
+  document.querySelectorAll('.seed').forEach(el => {
+    const type = el.dataset.plant, S = SHAPES[type];
+    const leaf = (y, j) => `<g transform="translate(80 ${y}) ${j % 2 ? 'scale(-1 1)' : ''} rotate(-20)"><g class="leaf">
+        <path d="M0 0 C10 -14 32 -16 44 -6 C30 4 12 6 0 0Z" fill="#CFE0C0" stroke="${INK}" stroke-width="1.1"/>
+        <path d="M5 -1 C17 -6 29 -8 40 -6" fill="none" stroke="${INK}" stroke-width=".8"/></g></g>`;
+    el.querySelector('.plant').innerHTML = `
+      <ellipse class="wet" cx="80" cy="236" rx="46" ry="20" fill="#B9825F" opacity="0"/>
+      <g fill="none" stroke="${INK}" stroke-width="1.3" stroke-linecap="round">
+        <path class="root" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M78 250 C76 264 70 274 64 288"/>
+        <path class="root" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M82 250 C86 262 94 270 100 282"/>
+        <path class="root" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M80 252 C81 270 78 284 81 298"/>
+      </g>
+      <path class="stem" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"
+            d="M80 242 C80 226 80 210 80 200 C83 165 76 ${S.top + 50} 80 ${S.top}" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>
+      ${S.leaves.map(leaf).join('')}
+      <g transform="translate(80 ${S.top})"><g class="head">${HEADS[type]}</g></g>
+      <g transform="translate(80 246)"><g class="seedc">
+        <ellipse rx="9" ry="6" fill="#D79A6A" stroke="${INK}" stroke-width="1.2"/>
+        <path d="M-6 0 Q0 -3 6 0" fill="none" stroke="${INK}" stroke-width=".9"/></g></g>`;
+  });
+})();
+
+/* ============ Scroll-driven tractor ============ */
+const hero = document.getElementById('hero');
+const tractor = document.getElementById('tractor');
+const stage = hero.querySelector('.hero-stage');
+const wheels = [...tractor.querySelectorAll('.wheel')];
+const beam = document.getElementById('beam');
+const orbPos = document.getElementById('orbPos');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let stopTimer, tractorBottom = 0;
+
+function layout() {
+  // match the SVG's "xMidYMax slice" scale so the tractor sits on the track
+  const W = stage.clientWidth, H = stage.clientHeight;
+  // on wide screens show more of the (wider) scene instead of scaling it up,
+  // so the village never climbs over the intro text
+  const vw = Math.min(Math.max(W / (H / 900), 1440), 2640);
+  const vb = `${(720 - vw / 2).toFixed(1)} 0 ${vw.toFixed(1)} 900`;
+  stage.querySelectorAll('svg[viewBox]').forEach(svg => { if (svg.closest('.tractor') === null) svg.setAttribute('viewBox', vb); });
+  const s = Math.max(W / vw, H / 900);
+  const w = Math.min(Math.max(220, 340 * s), W * .62);
+  tractor.style.width = w + 'px';
+  tractorBottom = (900 - 852) * s - w * (4 / 300);
+  tractor.style.bottom = tractorBottom + 'px';
+
+  // headlight beam size
+  const u = w / 300;
+  beam.style.width = 170 * u + 'px';
+  beam.style.height = 70 * u + 'px';
+  beam.style.bottom = tractorBottom + 15 * u + 'px';
+
+  // where the horizon sits on screen (for the moonlight tint)
+  stage.style.setProperty('--horizon', (H - (900 - 470) * s) + 'px');
+
+  // keep the intro text above the village skyline on every screen shape:
+  // on wide screens the landscape scales up, so shrink the text block to fit
+  const copy = document.querySelector('.hero-copy');
+  copy.style.setProperty('--fit', 1);
+  const skyline = H - (900 - 440) * s;            // top of the rooftops, in px
+  const room = skyline - 24 - copy.offsetTop;
+  copy.style.setProperty('--fit', Math.max(.7, Math.min(1, room / copy.offsetHeight)).toFixed(3));
+
+  // keep the sun / moon inside the visible part of the sky
+  const right = 720 + (W / s) / 2, small = W < 1000;
+  const ox = Math.min(1180, right - (small ? 60 : 130));
+  // on phones: small, tucked into the top-right corner above the title
+  const oy = small ? 900 - (H - 70) / s : 190;
+  orbPos.setAttribute('transform', `translate(${ox.toFixed(0)} ${oy.toFixed(0)}) scale(${small ? .5 : 1})`);
+}
+
+/* garden growth: seeds sprout one after another, slowly, as the footer scrolls in */
+const garden = document.getElementById('garden');
+const footerEl = document.getElementById('contact');
+const clamp01 = v => Math.min(1, Math.max(0, v));
+const seg = (g, a, b) => clamp01((g - a) / (b - a));
+const seedEls = [...garden.querySelectorAll('.seed')].map(el => ({
+  stem: el.querySelector('.stem'), roots: [...el.querySelectorAll('.root')],
+  leaves: [...el.querySelectorAll('.leaf')], head: el.querySelector('.head'),
+  seedc: el.querySelector('.seedc'), wet: el.querySelector('.wet'),
+}));
+function grow(s, g) {
+  s.stem.style.strokeDashoffset = 1 - seg(g, .15, .75);
+  s.roots.forEach(r => r.style.strokeDashoffset = 1 - seg(g, .06, .45));
+  s.leaves.forEach((l, j) => l.style.transform = `scale(${seg(g, .38 + j * .09, .58 + j * .09)})`);
+  const h = seg(g, .74, 1);
+  s.head.style.transform = `scale(${h}) rotate(${(1 - h) * -60}deg)`;
+  s.seedc.style.transform = `scale(${1 + .3 * seg(g, 0, .12) - .2 * seg(g, .5, 1)})`;
+  s.wet.style.opacity = .35 * seg(g, 0, .12) * (1 - .5 * seg(g, .6, 1));
+}
+// progress runs over the whole footer, reaching 1 at the very bottom of the page
+const gCur = seedEls.map(() => 0), gTarget = seedEls.map(() => 0);
+let easing = false;
+function easeGarden() {
+  // glide toward the scroll target so growth feels slow and organic
+  let moving = false;
+  seedEls.forEach((s, i) => {
+    const d = gTarget[i] - gCur[i];
+    if (Math.abs(d) > .001) { gCur[i] += d * .045; moving = true; } else gCur[i] = gTarget[i];
+    grow(s, gCur[i]);
+  });
+  easing = moving && requestAnimationFrame(easeGarden);
+}
+function updateGarden() {
+  if (reduce) { seedEls.forEach(s => grow(s, 1)); return; }
+  const top = footerEl.getBoundingClientRect().top;
+  const p = clamp01((innerHeight - top) / Math.max(footerEl.offsetHeight, innerHeight * .8));
+  seedEls.forEach((s, i) => { gTarget[i] = clamp01((p - (.05 + i * .14)) / .45); });
+  if (!easing) easing = requestAnimationFrame(easeGarden);
+}
+
+function update() {
+  updateGarden();
+  const rect = hero.getBoundingClientRect();
+  const runway = hero.offsetHeight - innerHeight;
+  const p = Math.min(1, Math.max(0, -rect.top / runway));
+  stage.style.setProperty('--p', p.toFixed(4));
+
+  // drive from fully off-screen left to fully off-screen right
+  const w = tractor.offsetWidth;
+  const x = -w + p * (innerWidth + w);
+  tractor.style.setProperty('--tx', x + 'px');
+  beam.style.setProperty('--bx', x + 285 * (w / 300) + 'px');
+
+  // each wheel rolls according to its own radius
+  const unit = w / 300, dist = x + w;
+  wheels.forEach(el => {
+    const deg = dist / (el.dataset.r * unit) * 180 / Math.PI;
+    el.style.transform = `rotate(${deg}deg)`;
+  });
+
+  if (!reduce) {
+    tractor.style.setProperty('--moving', 'running');
+    clearTimeout(stopTimer);
+    stopTimer = setTimeout(() => tractor.style.setProperty('--moving', 'paused'), 150);
+  }
+}
+
+let ticking = false;
+addEventListener('scroll', () => {
+  if (!ticking) { requestAnimationFrame(() => { update(); ticking = false; }); ticking = true; }
+}, { passive: true });
+addEventListener('resize', () => { layout(); update(); });
+layout(); update();
+document.fonts && document.fonts.ready.then(() => { layout(); update(); });
+
+/* ============ Day / night switch ============ */
+const root = document.documentElement;
+const toggle = document.getElementById('modeToggle');
+const store = { get() { try { return localStorage.getItem('mode'); } catch { return null; } },
+                set(v) { try { localStorage.setItem('mode', v); } catch {} } };
+function setMode(dark, save) {
+  root.classList.toggle('dark', dark);
+  toggle.setAttribute('aria-label', dark ? 'Good night, switch to day mode' : 'Good morning, switch to night mode');
+  if (save) store.set(dark ? 'dark' : 'light');
+}
+root.classList.add('no-anim');
+setMode(store.get() ? store.get() === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('no-anim')));
+toggle.addEventListener('click', () => (root.classList.add('switched'), setMode(!root.classList.contains('dark'), true)));
+
+// on phones the garden scrolls sideways: make it reachable by keyboard there
+const narrow = matchMedia('(max-width: 700px)');
+const syncGarden = () => narrow.matches ? garden.setAttribute('tabindex', '0') : garden.removeAttribute('tabindex');
+narrow.addEventListener('change', syncGarden); syncGarden();
+
+// reveal the about text
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.2 });
+document.querySelectorAll('.about-text').forEach(c => io.observe(c));
+</script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Museo de las obsesiones de Vicky Martínez</title>
+<style>
+  :root{
+    --linen:#efe6d2;
+    --kraft:#d4bb92;
+    --kraft-d:#b99a6a;
+    --moss:#56653a;
+    --moss-d:#3c4a28;
+    --clay:#b0653d;
+    --ink:#2b2a22;
+    --butter:#f0d479;
+    --serif:Georgia,"Iowan Old Style","Palatino Linotype",serif;
+    --mono:"Courier New",Courier,monospace;
+    --hand:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;color:var(--ink);font-family:var(--serif);line-height:1.55;
+    background-color:var(--linen);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .2 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+  .door{background:var(--moss-d);color:var(--linen);text-align:center;padding:3rem 1.5rem 3.2rem;position:relative;border-bottom:8px double var(--kraft)}
+  .door .sign{font-family:var(--mono);font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--butter)}
+  .door h1{font-weight:400;font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;margin:.6rem 0 .8rem}
+  .door h1 i{color:var(--butter)}
+  .door p{max-width:36em;margin:0 auto;font-size:1.05rem;color:#e6dcc3}
+  .door .free{display:inline-block;margin-top:1.2rem;font-family:var(--hand);font-size:1.05rem;color:var(--ink);background:var(--butter);padding:.3rem .9rem;transform:rotate(-2deg);border-radius:3px}
+
+  nav{position:sticky;top:0;z-index:20;background:var(--linen);border-bottom:2px solid var(--kraft-d);display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;padding:.6rem .8rem;font-family:var(--mono);font-size:.78rem}
+  nav button{font:inherit;background:none;border:2px solid transparent;padding:.25rem .7rem;border-radius:99px;cursor:pointer;color:var(--ink);letter-spacing:.06em;text-transform:uppercase}
+  nav button:hover{border-color:var(--moss)}
+  nav button[aria-pressed="true"]{background:var(--moss);color:var(--linen)}
+  nav button:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+
+  .hall{max-width:1080px;margin:0 auto;padding:2.4rem 1.25rem 3rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:2.2rem 1.8rem}
+  .case{display:flex;flex-direction:column;transition:opacity .3s,transform .3s}
+  .case.hide{display:none}
+
+  /* vitrina */
+  .glass{position:relative;height:230px;background:linear-gradient(160deg,#f7f1e0,#e5d8b9);border:9px solid #8a6a43;border-radius:4px;box-shadow:inset 0 0 0 2px #00000022,inset 0 12px 30px rgba(255,255,255,.5),0 10px 18px rgba(60,40,10,.22);overflow:hidden;display:grid;place-items:center}
+  .glass::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.4) 48%,transparent 56%);pointer-events:none;transition:transform .8s;transform:translateX(-60%)}
+  .case:hover .glass::after{transform:translateX(60%)}
+  .glass svg{width:88%;height:88%}
+  .plinth{height:14px;background:#8a6a43;margin:0 -4px;border-radius:0 0 4px 4px}
+
+  .plaque{background:#fffdf5;border:1px solid var(--kraft-d);margin:.9rem .6rem 0;padding:.8rem .95rem .9rem;box-shadow:2px 3px 0 var(--kraft);position:relative}
+  .plaque .nn{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;color:var(--clay);text-transform:uppercase}
+  .plaque h2{font-weight:400;font-size:1.4rem;margin:.1rem 0 .25rem;line-height:1.15}
+  .plaque p{margin:.3rem 0;font-size:.95rem}
+  .meta{font-family:var(--mono);font-size:.74rem;color:#5b5742;border-top:1px dashed var(--kraft-d);margin-top:.5rem;padding-top:.45rem}
+  .touch{font:inherit;font-family:var(--hand);background:var(--butter);border:0;padding:.25rem .7rem;margin-top:.5rem;cursor:pointer;border-radius:3px;transform:rotate(-1.5deg);transition:transform .15s}
+  .touch:hover{transform:rotate(1deg) scale(1.06)}
+  .touch:focus-visible{outline:3px solid var(--moss);outline-offset:2px}
+  .reveal{display:none;font-style:italic;margin-top:.6rem;padding-left:.7rem;border-left:4px solid var(--moss)}
+  .reveal.on{display:block}
+
+  /* seasonal field control */
+  .seasons{display:flex;gap:.3rem;margin-top:.5rem;flex-wrap:wrap}
+  .seasons button{font-family:var(--mono);font-size:.72rem;border:2px solid var(--moss);background:none;color:var(--moss-d);padding:.15rem .55rem;border-radius:99px;cursor:pointer}
+  .seasons button[aria-pressed="true"]{background:var(--moss);color:#fff}
+
+  /* crochet interaction */
+  .sq{cursor:pointer;transition:transform .25s}
+  .sq:hover{transform:rotate(8deg) scale(1.06)}
+  .petalpulse{animation:sway 4s ease-in-out infinite;transform-origin:50% 100%}
+  @keyframes sway{50%{transform:rotate(3deg)}}
+
+  .exit{text-align:center;padding:2.5rem 1.5rem 4rem;background:var(--kraft);border-top:8px double var(--kraft-d)}
+  .exit h2{font-weight:400;font-size:1.9rem;margin:0 0 .4rem}
+  .exit p{max-width:34em;margin:.3rem auto}
+  .exit .stamp{display:inline-block;margin-top:1rem;font-family:var(--mono);letter-spacing:.2em;font-size:.8rem;border:3px solid var(--clay);color:var(--clay);padding:.4rem .9rem;transform:rotate(-4deg);text-transform:uppercase}
+</style>
+</head>
+<body>
+<header class="door">
+  <div class="sign">Entrada libre · Todo está hecho a mano</div>
+  <h1>Museo de las <i>obsesiones</i> de Vicky Martínez</h1>
+  <p>Product designer de día. Fuera de la pantalla, una perra llamada Margarita, un huerto, hilo de ganchillo, barras de crossfit y un cuaderno de relatos. Pasa, mira y toca (con cariño).</p>
+  <span class="free">sala única · 7 piezas</span>
+</header>
+
+<nav aria-label="Salas">
+  <button data-f="all" aria-pressed="true">Todo</button>
+  <button data-f="vida" aria-pressed="false">Vida y campo</button>
+  <button data-f="manos" aria-pressed="false">Manos y cuerpo</button>
+  <button data-f="letras" aria-pressed="false">Letras</button>
+  <button data-f="oficio" aria-pressed="false">Oficio</button>
+</nav>
+
+<main class="hall" id="hall">
+
+  <!-- 1 Margarita -->
+  <article class="case" data-r="vida">
+    <div class="glass">
+      <svg viewBox="0 0 200 160" role="img" aria-label="Una margarita que crece entre piedras">
+        <path d="M0 140h200v20H0z" fill="#9b8a66"/>
+        <path d="M20 140l10-8 14 8 12-10 16 10 14-7 18 7 20-9 18 9 18-8 18 8" fill="none" stroke="#7a6a48" stroke-width="3"/>
+        <g class="petalpulse"><path d="M100 140C98 120 102 100 100 78" stroke="#56653a" stroke-width="5" fill="none"/>
+        <path d="M100 118c-18-4-26-14-26-22 14 0 24 8 26 22z" fill="#6d8a45"/>
+        <g transform="translate(100 66)">
+          <g id="pt">
+            <ellipse cx="0" cy="-26" rx="8" ry="18" fill="#fffdf5" stroke="#2b2a22" stroke-width="2"/>
+          </g>
+          <use href="#pt" transform="rotate(30)"/><use href="#pt" transform="rotate(60)"/><use href="#pt" transform="rotate(90)"/><use href="#pt" transform="rotate(120)"/><use href="#pt" transform="rotate(150)"/><use href="#pt" transform="rotate(180)"/><use href="#pt" transform="rotate(210)"/><use href="#pt" transform="rotate(240)"/><use href="#pt" transform="rotate(270)"/><use href="#pt" transform="rotate(300)"/><use href="#pt" transform="rotate(330)"/>
+          <circle r="13" fill="#f0c33c" stroke="#2b2a22" stroke-width="2"/>
+        </g></g>
+      </svg>
+    </div>
+    <div class="plinth"></div>
+    <div class="plaque">
+      <div class="nn">Pieza nº 001 · Ejemplar vivo</div>
+      <h2>Margarita</h2>
+      <p>Perra. La adopté cuando me sentía como un descampado, y llegó como la primavera: de pronto crecen margaritas en los sitios más feos.</p>
+      <div class="meta">Efecto observado: mundo más amable, más humano, menos raro.</div>
+      <button class="touch" aria-expanded="false">¿Por qué ese nombre?</button>
+      <p class="reveal">Porque la vida, a veces, necesita una flor justo donde parecía que no iba a crecer nada.</p>
+    </div>
+  </article>
+
+  <!-- 2 El paseo -->
+  <article class="case" data-r="vida">
+    <div class="glass" id="fieldGlass">
+      <svg viewBox="0 0 200 160" role="img" aria-label="Campo que cambia con la estación" id="field"></svg>
+    </div>
+    <div class="plinth"></div>
+    <div class="plaque">
+      <div class="nn">Pieza nº 002 · Paisaje diario</div>
+      <h2>El paseo</h2>
+      <p>Cada día, con Margarita, por campos de <span id="cropName">olivos</span>. El paisaje cambia con la cosecha.</p>
+      <div class="seasons" role="group" aria-label="Elegir cultivo">
+        <button aria-pressed="true" data-c="olivos">olivos</button>
+        <button aria-pressed="false" data-c="girasoles">girasoles</button>
+        <button aria-pressed="false" data-c="trigo">trigales</button>
+      </div>
+      <div class="meta">Procedencia: el pueblo de mi infancia.</div>
+    </div>
+  </article>
+
+  <!-- 3 Huerto -->
+  <article class="case" data-r="vida">
+    <div class="glass">
+      <svg viewBox="0 0 200 160" role="img" aria-label="Bancales de huerto con brotes">
+        <rect y="100" width="200" height="60" fill="#8d6a43"/>
+        <g stroke="#6f5233" stroke-width="3"><path d="M0 118h200M0 138h200"/></g>
+        <g fill="#56653a" stroke="#2b2a22" stroke-width="2">
+          <path d="M30 118c-2-12 0-22 0-30 8 8 10 20 0 30z"/><path d="M30 118c-10-6-14-14-14-20 10 2 14 10 14 20z"/>
+          <path d="M80 118c-2-14 0-26 0-36 9 10 11 24 0 36z"/><path d="M80 118c-11-7-16-16-16-24 11 3 16 12 16 24z"/>
+          <path d="M130 118c-2-10 0-20 0-26 7 7 9 16 0 26z"/><path d="M130 118c-9-5-12-12-12-17 9 2 12 8 12 17z"/>
+          <path d="M175 118c-2-12 0-20 0-27 7 7 9 18 0 27z"/>
+        </g>
+        <circle cx="150" cy="36" r="16" fill="#f0c33c" stroke="#2b2a22" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="plinth"></div>
+    <div class="plaque">
+      <div class="nn">Pieza nº 003 · En cultivo</div>
+      <h2>Jardín y huerto</h2>
+      <p>Lo que me faltaba en Madrid: tierra, tiempo y a la familia a un paseo de distancia.</p>
+      <div class="meta">Ficha pendiente: qué se cultiva, qué salió mal este año.</div>
+    </div>
+  </article>
+
+  <!-- 4 Crochet -->
+  <article class="case" data-r="manos">
+    <div class="glass">
+      <svg viewBox="0 0 200 160" role="img" aria-label="Cuadrados de ganchillo de colores">
+        <g id="grannies">
+          <g class="sq" transform="translate(22 18)"><rect width="52" height="52" fill="#b0653d" stroke="#2b2a22" stroke-width="2"/><rect x="8" y="8" width="36" height="36" fill="#f0d479"/><rect x="16" y="16" width="20" height="20" fill="#56653a"/><circle cx="26" cy="26" r="5" fill="#fffdf5"/></g>
+          <g class="sq" transform="translate(80 18)"><rect width="52" height="52" fill="#56653a" stroke="#2b2a22" stroke-width="2"/><rect x="8" y="8" width="36" height="36" fill="#fffdf5"/><rect x="16" y="16" width="20" height="20" fill="#b0653d"/><circle cx="26" cy="26" r="5" fill="#f0d479"/></g>
+          <g class="sq" transform="translate(138 18)"><rect width="40" height="52" fill="#e0a65a" stroke="#2b2a22" stroke-width="2"/><rect x="7" y="8" width="26" height="36" fill="#8a6a43"/><circle cx="20" cy="26" r="6" fill="#fffdf5"/></g>
+          <g class="sq" transform="translate(22 82)"><rect width="52" height="52" fill="#f0d479" stroke="#2b2a22" stroke-width="2"/><rect x="8" y="8" width="36" height="36" fill="#b0653d"/><rect x="16" y="16" width="20" height="20" fill="#fffdf5"/><circle cx="26" cy="26" r="5" fill="#56653a"/></g>
+          <g class="sq" transform="translate(80 82)"><rect width="52" height="52" fill="#fffdf5" stroke="#2b2a22" stroke-width="2"/><rect x="8" y="8" width="36" height="36" fill="#56653a"/><rect x="16" y="16" width="20" height="20" fill="#f0d479"/><circle cx="26" cy="26" r="5" fill="#b0653d"/></g>
+        </g>
+        <path d="M150 90c14-6 26 6 20 20s-24 16-30 34" fill="none" stroke="#b0653d" stroke-width="5" stroke-linecap="round"/>
+        <path d="M134 118l-12 34" stroke="#8a6a43" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="plinth"></div>
+    <div class="plaque">
+      <div class="nn">Pieza nº 004 · Técnica: ganchillo</div>
+      <h2>Ropa a crochet</h2>
+      <p>De diseñar moda me quedó el gusto por las prendas, pero ahora las hago con ganchillo, una puntada tras otra y sin prisa.</p>
+      <div class="meta">Ficha pendiente: la última prenda terminada.</div>
+    </div>
+  </article>
+
+  <!-- 5 Crossfit -->
+  <article class="case" data-r="manos">
+    <div class="glass">
+      <svg viewBox="0 0 200 160" role="img" aria-label="Una barra con discos">
+        <rect y="132" width="200" height="28" fill="#9b8a66"/>
+        <rect x="14" y="76" width="172" height="8" rx="4" fill="#6b6b66" stroke="#2b2a22" stroke-width="2"/>
+        <g stroke="#2b2a22" stroke-width="2.5">
+          <rect x="30" y="38" width="16" height="84" rx="4" fill="#b0653d"/><rect x="48" y="50" width="12" height="60" rx="3" fill="#f0d479"/>
+          <rect x="154" y="38" width="16" height="84" rx="4" fill="#b0653d"/><rect x="140" y="50" width="12" height="60" rx="3" fill="#f0d479"/>
+        </g>
+        <rect x="26" y="70" width="4" height="20" fill="#2b2a22"/><rect x="170" y="70" width="4" height="20" fill="#2b2a22"/>
+      </svg>
+    </div>
+    <div class="plinth"></div>
+    <div class="plaque">
+      <div class="nn">Pieza nº 005 · Cuerpo en movimiento</div>
+      <h2>Crossfit y competiciones</h2>
+      <p>Entreno y compito. Es el contrapunto perfecto a un día entero frente a una pantalla.</p>
+      <div class="meta">Ficha pendiente: la primera competición.</div>
+    </div>
+  </article>
+
+  <!-- 6 Silencios -->
+  <article class="case" data-r="letras">
+    <div class="glass">
+      <svg viewBox="0 0 200 160" role="img" aria-label="Triángulo de tres puntos: madre, cuidadora e hija">
+        <g stroke="#2b2a22" stroke-width="2.5" fill="none"><path d="M100 30L38 128h124z" stroke-dasharray="5 6"/></g>
+        <g id="tri">
+          <circle cx="100" cy="30" r="15" fill="#b0653d" stroke="#2b2a22" stroke-width="2.5"/>
+          <circle cx="38" cy="128" r="15" fill="#56653a" stroke="#2b2a22" stroke-width="2.5"/>
+          <circle cx="162" cy="128" r="15" fill="#f0d479" stroke="#2b2a22" stroke-width="2.5"/>
+        </g>
+        <circle cx="100" cy="95" r="5" fill="#2b2a22"/>
+        <g font-family="Courier New,monospace" font-size="9" fill="#2b2a22" text-anchor="middle">
+          <text x="100" y="12">madre</text><text x="38" y="153">cuidadora</text><text x="162" y="153">hija</text>
+        </g>
+      </svg>
+    </div>
+    <div class="plinth"></div>
+    <div class="plaque">
+      <div class="nn">Pieza nº 006 · Relato premiado</div>
+      <h2><i>Silencios</i></h2>
+      <p>Tres mujeres: una madre, una cuidadora extranjera y una hija. Un triángulo de cuidados, un triángulo de relaciones entre ellas y un único final.</p>
+      <div class="meta">Escribo relatos y he ganado algún concursito.</div>
+      <button class="touch" aria-expanded="false">Ver el único final</button>
+      <p class="reveal">Eso no te lo cuento aquí. Los finales se leen en el relato.</p>
+    </div>
+  </article>
+
+  <!-- 7 Oficio -->
+  <article class="case" data-r="oficio">
+    <div class="glass">
+      <svg viewBox="0 0 200 160" role="img" aria-label="De una tabla enorme a un flujo de pasos">
+        <g stroke="#2b2a22" stroke-width="2" fill="#fffdf5">
+          <rect x="10" y="22" width="80" height="116"/>
+        </g>
+        <g stroke="#9b8a66" stroke-width="1.5"><path d="M10 44h80M10 66h80M10 88h80M10 110h80M36 22v116M62 22v116"/></g>
+        <path d="M98 80h22" stroke="#b0653d" stroke-width="4" stroke-linecap="round"/><path d="M114 72l10 8-10 8" fill="none" stroke="#b0653d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <g stroke="#2b2a22" stroke-width="2.5">
+          <rect x="132" y="22" width="56" height="26" rx="5" fill="#f0d479"/><rect x="132" y="67" width="56" height="26" rx="5" fill="#56653a"/><rect x="132" y="112" width="56" height="26" rx="5" fill="#b0653d"/>
+          <path d="M160 48v19M160 93v19" fill="none"/>
+        </g>
+      </svg>
+    </div>
+    <div class="plinth"></div>
+    <div class="plaque">
+      <div class="nn">Pieza nº 007 · Obsesión profesional</div>
+      <h2>Entender lo complejo</h2>
+      <p>Una hipoteca con muchas manos y una tabla enorme se convirtió en un flujo más ligero. Y, de rebote, en un patrón nuevo para el design system.</p>
+      <div class="meta">Técnica: preguntar, auditar, documentar y trabajar al lado de dev.</div>
+    </div>
+  </article>
+
+</main>
+
+<section class="exit">
+  <h2>Salida por la tienda</h2>
+  <p>Me gusta trabajar en equipo porque cuatro ojos ven más que dos, y también necesito mi tiempo a solas. Por eso trabajo tan a gusto en remoto.</p>
+  <span class="stamp">Gracias por la visita</span>
+</section>
+
+<script>
+  /* room filter */
+  const btns=document.querySelectorAll('nav button'), cases=document.querySelectorAll('.case');
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    btns.forEach(x=>x.setAttribute('aria-pressed',x===b));
+    cases.forEach(c=>c.classList.toggle('hide',b.dataset.f!=='all'&&c.dataset.r!==b.dataset.f));
+  }));
+
+  /* reveal buttons */
+  document.querySelectorAll('.touch').forEach(b=>b.addEventListener('click',()=>{
+    const r=b.nextElementSibling, on=r.classList.toggle('on'); b.setAttribute('aria-expanded',on);
+  }));
+
+  /* seasonal field */
+  const field=document.getElementById('field'), cropName=document.getElementById('cropName');
+  const scenes={
+    olivos:()=>`<rect width="200" height="160" fill="#cfe3ea"/><circle cx="160" cy="34" r="16" fill="#f0d479"/>
+      <path d="M0 100q50-24 100-6t100-10v76H0z" fill="#b8a56a"/><path d="M0 128q60-20 100-4t100-8v44H0z" fill="#a38f58"/>
+      ${[30,95,160].map((x,i)=>`<g transform="translate(${x} ${96+i%2*14})"><path d="M0 40c2-14-2-22 0-30" stroke="#5b4a30" stroke-width="5" fill="none"/>
+      <ellipse cx="0" cy="2" rx="24" ry="15" fill="#7b8d5c" stroke="#2b2a22" stroke-width="2"/><ellipse cx="-10" cy="-3" rx="12" ry="8" fill="#9fb07a"/><circle cx="8" cy="6" r="2.5" fill="#2b2a22"/><circle cx="-4" cy="8" r="2.5" fill="#2b2a22"/></g>`).join('')}`,
+    girasoles:()=>`<rect width="200" height="160" fill="#d5ecf1"/>
+      <path d="M0 108q60-18 100-4t100-6v62H0z" fill="#7c9a52"/>
+      ${[24,64,104,146,182].map((x,i)=>{const y=70+(i%2)*16;return `<g transform="translate(${x} ${y})"><path d="M0 0V${150-y}" stroke="#4d6a2c" stroke-width="4"/><path d="M0 40c-14-2-18-10-18-16 10 0 16 6 18 16z" fill="#6d8a45"/>
+      ${Array.from({length:12},(_,k)=>`<ellipse cx="0" cy="-15" rx="4.5" ry="9" fill="#f4b72f" transform="rotate(${k*30})"/>`).join('')}<circle r="10" fill="#6b4423" stroke="#2b2a22" stroke-width="2"/></g>`}).join('')}`,
+    trigo:()=>`<rect width="200" height="160" fill="#f1e2b5"/><circle cx="40" cy="34" r="15" fill="#f6c453"/>
+      <path d="M0 80q60-14 100-2t100-8v90H0z" fill="#dcb45a"/>
+      ${Array.from({length:23},(_,i)=>{const x=6+i*8.5,y=96+((i*37)%5)*6;return `<g transform="translate(${x} ${y}) rotate(${(i%3-1)*5})"><path d="M0 0V58" stroke="#a87f2a" stroke-width="2.5"/>
+      ${[0,10,20].map(d=>`<ellipse cx="-4" cy="${-d-4}" rx="3" ry="6" fill="#f3d27a" stroke="#a87f2a" stroke-width="1" transform="rotate(-25 -4 ${-d-4})"/><ellipse cx="4" cy="${-d-4}" rx="3" ry="6" fill="#f3d27a" stroke="#a87f2a" stroke-width="1" transform="rotate(25 4 ${-d-4})"/>`).join('')}
+      <ellipse cx="0" cy="-34" rx="3" ry="6" fill="#f3d27a" stroke="#a87f2a" stroke-width="1"/></g>`}).join('')}`
+  };
+  const names={olivos:'olivos',girasoles:'girasoles',trigo:'trigales'};
+  function setCrop(k){field.innerHTML=scenes[k](); cropName.textContent=names[k];
+    document.querySelectorAll('.seasons button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===k));}
+  document.querySelectorAll('.seasons button').forEach(b=>b.addEventListener('click',()=>setCrop(b.dataset.c)));
+  setCrop('olivos');
+</script>
+</body>
+</html>
